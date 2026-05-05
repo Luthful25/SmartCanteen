@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory | Smart Canteen Vendor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor.css">
+  <style>
+    .inventory-form {
+      display: grid;
+      grid-template-columns: 1fr 130px auto;
+      gap: 0.55rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .inventory-form input {
+      border: 1px solid #cddde8;
+      border-radius: 8px;
+      padding: 0.48rem 0.56rem;
+      font-size: 0.82rem;
+    }
+
+    .inventory-form input:focus {
+      outline: 2px solid #d8ecfb;
+      border-color: #8cc2e5;
+    }
+
+    .qty {
+      font-weight: 700;
+    }
+
+    .qty.low {
+      color: #b74c4c;
+    }
+
+    .row-low td {
+      background: #fff4f4;
+    }
+  </style>
+</head>
+<body>
+  <div class="vendor-app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8h18"></path>
+            <path d="M7 8v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8"></path>
+            <path d="M10 4v4"></path>
+            <path d="M14 4v4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Inventory Management</h1>
+          <p>Keep ingredients stocked for smooth service</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Vendor Pages">
+        <a href="vendor-dasboard.html">Dashboard</a>
+        <a href="vendor-live-orders.html">Live Orders</a>
+        <a href="vendor-food-management.html">Food</a>
+        <a class="active" href="vendor-inventory.html">Inventory</a>
+        <a href="vendor-sales-analytics.html">Analytics</a>
+      </nav>
+    </header>
+
+    <section class="section">
+      <div class="toolbar">
+        <h2>Ingredient Stock</h2>
+      </div>
+
+      <div class="alert-banner" id="restockBanner">Restock reminder: checking low stock items...</div>
+
+      <form class="inventory-form" id="ingredientForm">
+        <input id="ingredientName" type="text" placeholder="Ingredient name" required>
+        <input id="ingredientQty" type="number" min="0" placeholder="Quantity" required>
+        <button class="btn primary" type="submit">Add / Update</button>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ingredient</th>
+              <th>Quantity</th>
+              <th>Unit</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryTableBody">
+            <tr>
+              <td>Chicken</td>
+              <td class="qty-cell"><span class="qty">22</span></td>
+              <td>kg</td>
+              <td><span class="pill ok">Healthy</span></td>
+              <td><button class="btn" data-action="restock" type="button">Restock +10</button></td>
+            </tr>
+            <tr>
+              <td>Rice</td>
+              <td class="qty-cell"><span class="qty">48</span></td>
+              <td>kg</td>
+              <td><span class="pill ok">Healthy</span></td>
+              <td><button class="btn" data-action="restock" type="button">Restock +10</button></td>
+            </tr>
+            <tr>
+              <td>Burger Bun</td>
+              <td class="qty-cell"><span class="qty">8</span></td>
+              <td>pcs</td>
+              <td><span class="pill danger">Low</span></td>
+              <td><button class="btn danger" data-action="restock" type="button">Restock +10</button></td>
+            </tr>
+            <tr>
+              <td>Cooking Oil</td>
+              <td class="qty-cell"><span class="qty">6</span></td>
+              <td>liters</td>
+              <td><span class="pill danger">Low</span></td>
+              <td><button class="btn danger" data-action="restock" type="button">Restock +10</button></td>
+            </tr>
+            <tr>
+              <td>Lemon Syrup</td>
+              <td class="qty-cell"><span class="qty">12</span></td>
+              <td>bottles</td>
+              <td><span class="pill warn">Watch</span></td>
+              <td><button class="btn" data-action="restock" type="button">Restock +10</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const LOW_THRESHOLD = 10;
+    const WATCH_THRESHOLD = 15;
+    const banner = document.getElementById("restockBanner");
+    const tableBody = document.getElementById("inventoryTableBody");
+    const ingredientForm = document.getElementById("ingredientForm");
+    const ingredientName = document.getElementById("ingredientName");
+    const ingredientQty = document.getElementById("ingredientQty");
+
+    function refreshRowState(row) {
+      const qtyElement = row.querySelector(".qty");
+      const qty = Number(qtyElement.textContent);
+      const pill = row.querySelector(".pill");
+      const button = row.querySelector('button[data-action="restock"]');
+
+      row.classList.remove("row-low");
+      qtyElement.classList.remove("low");
+      pill.className = "pill";
+      button.className = "btn";
+
+      if (qty <= LOW_THRESHOLD) {
+        row.classList.add("row-low");
+        qtyElement.classList.add("low");
+        pill.classList.add("danger");
+        pill.textContent = "Low";
+        button.classList.add("danger");
+      } else if (qty <= WATCH_THRESHOLD) {
+        pill.classList.add("warn");
+        pill.textContent = "Watch";
+      } else {
+        pill.classList.add("ok");
+        pill.textContent = "Healthy";
+      }
+    }
+
+    function refreshBanner() {
+      const lowRows = Array.from(tableBody.querySelectorAll("tr")).filter((row) => {
+        const qty = Number(row.querySelector(".qty").textContent);
+        return qty <= LOW_THRESHOLD;
+      });
+      if (lowRows.length === 0) {
+        banner.textContent = "All good: no low stock ingredients right now.";
+        banner.style.background = "#ecfaf2";
+        banner.style.borderColor = "#bfe4d0";
+        banner.style.color = "#1a7b51";
+      } else {
+        const names = lowRows.map((row) => row.cells[0].textContent).join(", ");
+        banner.textContent = `Restock reminder: ${lowRows.length} low stock items (${names}).`;
+        banner.style.background = "#ffecec";
+        banner.style.borderColor = "#f0c3c3";
+        banner.style.color = "#a44747";
+      }
+    }
+
+    function bindRestockButton(row) {
+      const button = row.querySelector('button[data-action="restock"]');
+      button.addEventListener("click", () => {
+        const qtyEl = row.querySelector(".qty");
+        qtyEl.textContent = String(Number(qtyEl.textContent) + 10);
+        refreshRowState(row);
+        refreshBanner();
+      });
+    }
+
+    ingredientForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = ingredientName.value.trim();
+      const qty = Number(ingredientQty.value || 0);
+      if (!name) return;
+
+      const existing = Array.from(tableBody.querySelectorAll("tr")).find(
+        (row) => row.cells[0].textContent.toLowerCase() === name.toLowerCase()
+      );
+
+      if (existing) {
+        existing.querySelector(".qty").textContent = String(qty);
+        refreshRowState(existing);
+      } else {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${name}</td>
+          <td class="qty-cell"><span class="qty">${qty}</span></td>
+          <td>units</td>
+          <td><span class="pill ok">Healthy</span></td>
+          <td><button class="btn" data-action="restock" type="button">Restock +10</button></td>
+        `;
+        tableBody.prepend(row);
+        bindRestockButton(row);
+        refreshRowState(row);
+      }
+
+      ingredientForm.reset();
+      refreshBanner();
+    });
+
+    tableBody.querySelectorAll("tr").forEach((row) => {
+      bindRestockButton(row);
+      refreshRowState(row);
+    });
+    refreshBanner();
+  </script>
+</body>
+</html>

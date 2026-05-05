@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Canteen | Cart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="screens.css">
+  <style>
+    .cart-list {
+      display: grid;
+      gap: 0.68rem;
+    }
+
+    .cart-item {
+      padding: 0.75rem;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .item-name {
+      font-size: 0.91rem;
+      font-weight: 700;
+    }
+
+    .item-price {
+      color: #1f6f9a;
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .qty-row {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #d4e4ec;
+      border-radius: 12px;
+      overflow: hidden;
+      width: fit-content;
+      background: #fff;
+    }
+
+    .qty-btn {
+      border: 0;
+      background: #eef7ff;
+      color: #2e7fc6;
+      font-size: 0.95rem;
+      font-weight: 800;
+      width: 34px;
+      height: 30px;
+      cursor: pointer;
+    }
+
+    .qty-value {
+      min-width: 38px;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #31556a;
+    }
+
+    .combo-card {
+      margin-top: 0.95rem;
+      padding: 0.82rem;
+      background: linear-gradient(135deg, #ecfff8, #edf4ff);
+      border-radius: var(--radius-lg);
+      border: 1px solid #d1e8ed;
+      box-shadow: var(--shadow-card);
+    }
+
+    .combo-tag {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: #1a7ca3;
+      background: #fff;
+      border: 1px solid #cbe1ef;
+      border-radius: 999px;
+      padding: 0.18rem 0.5rem;
+      margin-bottom: 0.42rem;
+    }
+
+    .combo-title {
+      font-size: 0.89rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .combo-desc {
+      color: var(--muted);
+      font-size: 0.79rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .line-list {
+      margin-top: 0.85rem;
+      padding: 0.78rem;
+      border-radius: var(--radius-md);
+      border: 1px solid #d7e7ef;
+      background: var(--surface-soft);
+      display: grid;
+      gap: 0.46rem;
+    }
+
+    .line-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      color: #49677b;
+    }
+
+    .line-row.total {
+      font-size: 0.95rem;
+      color: #15374c;
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      font-weight: 800;
+      padding-top: 0.35rem;
+      border-top: 1px dashed #c7dde8;
+      margin-top: 0.12rem;
+    }
+
+    .checkout-bar {
+      position: sticky;
+      bottom: 5.2rem;
+      background: #ffffffeb;
+      border: 1px solid #d5e6ee;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 12px 22px rgba(17, 62, 90, 0.15);
+      padding: 0.72rem;
+      margin-top: 1rem;
+    }
+
+    .checkout-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.56rem;
+      font-size: 0.86rem;
+      color: #4b687c;
+    }
+
+    .checkout-total {
+      font-size: 1.04rem;
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      color: #14374d;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="topbar">
+      <div class="left-inline">
+        <div class="icon-pill" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3h12l-1 7H7L6 3z"></path>
+            <circle cx="9" cy="20" r="1.5"></circle>
+            <circle cx="15" cy="20" r="1.5"></circle>
+          </svg>
+        </div>
+        <div>
+          <h1>Your Cart</h1>
+          <p class="subhead">Review and adjust your selected items</p>
+        </div>
+      </div>
+      <a class="chip" href="menu.html">Back to Menu</a>
+    </header>
+
+    <main class="page-content">
+      <section class="cart-list">
+        <article class="card cart-item" data-price="220">
+          <div class="item-head">
+            <h2 class="item-name">Classic Burger</h2>
+            <p class="item-price">BDT 220</p>
+          </div>
+          <div class="qty-row">
+            <button class="qty-btn" data-action="dec" type="button">-</button>
+            <span class="qty-value">1</span>
+            <button class="qty-btn" data-action="inc" type="button">+</button>
+          </div>
+        </article>
+
+        <article class="card cart-item" data-price="180">
+          <div class="item-head">
+            <h2 class="item-name">Chicken Rice</h2>
+            <p class="item-price">BDT 180</p>
+          </div>
+          <div class="qty-row">
+            <button class="qty-btn" data-action="dec" type="button">-</button>
+            <span class="qty-value">1</span>
+            <button class="qty-btn" data-action="inc" type="button">+</button>
+          </div>
+        </article>
+
+        <article class="card cart-item" data-price="60">
+          <div class="item-head">
+            <h2 class="item-name">Lemon Iced Tea</h2>
+            <p class="item-price">BDT 60</p>
+          </div>
+          <div class="qty-row">
+            <button class="qty-btn" data-action="dec" type="button">-</button>
+            <span class="qty-value">2</span>
+            <button class="qty-btn" data-action="inc" type="button">+</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="combo-card">
+        <span class="combo-tag">AI Combo Suggestion</span>
+        <h3 class="combo-title">Burger + Fries + Drink Combo</h3>
+        <p class="combo-desc">Apply this combo and save BDT 45 based on your current cart.</p>
+        <button class="mini-btn" id="applyComboBtn" type="button">Apply Combo Suggestion</button>
+      </section>
+
+      <section class="line-list">
+        <div class="line-row">
+          <span>Subtotal</span>
+          <span id="subtotalText">BDT 0</span>
+        </div>
+        <div class="line-row">
+          <span>Service Fee</span>
+          <span>BDT 10</span>
+        </div>
+        <div class="line-row">
+          <span>Combo Discount</span>
+          <span id="discountText">BDT 0</span>
+        </div>
+        <div class="line-row total">
+          <span>Total</span>
+          <span id="totalText">BDT 0</span>
+        </div>
+      </section>
+
+      <section class="checkout-bar">
+        <div class="checkout-head">
+          <span>Total Payable</span>
+          <span class="checkout-total" id="checkoutTotalText">BDT 0</span>
+        </div>
+        <button class="cta-btn" id="checkoutBtn" type="button">Checkout</button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Bottom Navigation">
+      <a class="nav-link" href="home.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
+        </svg>
+        Home
+      </a>
+      <a class="nav-link" href="menu.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 18h16"></path>
+        </svg>
+        Menu
+      </a>
+      <a class="nav-link active" href="cart.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3h12l-1 7H7L6 3z"></path>
+          <circle cx="9" cy="20" r="1.5"></circle>
+          <circle cx="15" cy="20" r="1.5"></circle>
+        </svg>
+        Cart
+      </a>
+      <a class="nav-link" href="payment.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
+          <path d="M16 12h5"></path>
+          <path d="M3 10h18"></path>
+        </svg>
+        Wallet
+      </a>
+      <a class="nav-link" href="review.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 20a8 8 0 0 1 16 0"></path>
+        </svg>
+        Profile
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const cartItems = document.querySelectorAll(".cart-item");
+    const subtotalText = document.getElementById("subtotalText");
+    const discountText = document.getElementById("discountText");
+    const totalText = document.getElementById("totalText");
+    const checkoutTotalText = document.getElementById("checkoutTotalText");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    const applyComboBtn = document.getElementById("applyComboBtn");
+    let comboDiscount = 0;
+
+    function calculateTotals() {
+      let subtotal = 0;
+      cartItems.forEach((item) => {
+        const price = Number(item.dataset.price);
+        const qty = Number(item.querySelector(".qty-value").textContent);
+        subtotal += price * qty;
+      });
+
+      const serviceFee = 10;
+      const total = Math.max(subtotal + serviceFee - comboDiscount, 0);
+
+      subtotalText.textContent = `BDT ${subtotal}`;
+      discountText.textContent = `BDT ${comboDiscount}`;
+      totalText.textContent = `BDT ${total}`;
+      checkoutTotalText.textContent = `BDT ${total}`;
+    }
+
+    document.querySelectorAll(".qty-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        const item = button.closest(".cart-item");
+        const qtyElement = item.querySelector(".qty-value");
+        const action = button.dataset.action;
+        let qty = Number(qtyElement.textContent);
+
+        if (action === "inc") qty += 1;
+        if (action === "dec" && qty > 1) qty -= 1;
+
+        qtyElement.textContent = String(qty);
+        calculateTotals();
+      });
+    });
+
+    applyComboBtn.addEventListener("click", () => {
+      comboDiscount = comboDiscount === 0 ? 45 : 0;
+      applyComboBtn.textContent = comboDiscount ? "Combo Applied" : "Apply Combo Suggestion";
+      calculateTotals();
+    });
+
+    checkoutBtn.addEventListener("click", () => {
+      window.location.href = "timeslot.html";
+    });
+
+    calculateTotals();
+  </script>
+</body>
+</html>

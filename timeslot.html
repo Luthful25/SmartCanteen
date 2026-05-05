@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Canteen | Time Slot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="screens.css">
+  <style>
+    .suggestion {
+      background: linear-gradient(135deg, #e8fff7, #edf3ff);
+      border: 1px solid #cde5eb;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .suggestion-tag {
+      display: inline-block;
+      border: 1px solid #c7dfec;
+      background: #fff;
+      color: #1d769f;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 0.18rem 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .suggestion h2 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin-bottom: 0.2rem;
+    }
+
+    .suggestion p {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.62rem;
+    }
+
+    .slot-card {
+      border: 1px solid #d6e7ee;
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 0.66rem;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .slot-card:hover {
+      transform: translateY(-1px);
+    }
+
+    .slot-card.selected {
+      border-color: #9bd7cf;
+      background: #ebfaf6;
+      box-shadow: 0 10px 18px rgba(17, 111, 96, 0.15);
+    }
+
+    .slot-time {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .slot-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      color: #6b8698;
+    }
+
+    .confirm-note {
+      margin-top: 0.68rem;
+      font-size: 0.8rem;
+      color: #5e7a8c;
+      min-height: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="topbar">
+      <div class="left-inline">
+        <div class="icon-pill" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5l3 2"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Select Time Slot</h1>
+          <p class="subhead">Pick a collection slot with less crowd</p>
+        </div>
+      </div>
+      <a class="chip" href="cart.html">Back</a>
+    </header>
+
+    <main class="page-content">
+      <section class="suggestion">
+        <span class="suggestion-tag">AI Suggested</span>
+        <h2>12:30 PM - 12:45 PM</h2>
+        <p>Lowest queue based on current order volume and your class break.</p>
+        <span class="status-pill status-low">
+          <span class="dot" style="background: var(--ok);"></span>
+          Low Crowd
+        </span>
+      </section>
+
+      <h2 class="section-title">Available Slots</h2>
+      <section class="slot-grid" id="slotGrid">
+        <article class="slot-card selected" data-time="12:30 PM - 12:45 PM">
+          <h3 class="slot-time">12:30 PM - 12:45 PM</h3>
+          <div class="slot-meta">
+            <span>Queue 4</span>
+            <span class="status-pill status-low"><span class="dot" style="background: var(--ok);"></span>Low</span>
+          </div>
+        </article>
+        <article class="slot-card" data-time="12:45 PM - 1:00 PM">
+          <h3 class="slot-time">12:45 PM - 1:00 PM</h3>
+          <div class="slot-meta">
+            <span>Queue 9</span>
+            <span class="status-pill status-medium"><span class="dot" style="background: var(--warn);"></span>Medium</span>
+          </div>
+        </article>
+        <article class="slot-card" data-time="1:00 PM - 1:15 PM">
+          <h3 class="slot-time">1:00 PM - 1:15 PM</h3>
+          <div class="slot-meta">
+            <span>Queue 13</span>
+            <span class="status-pill status-high"><span class="dot" style="background: var(--danger);"></span>High</span>
+          </div>
+        </article>
+        <article class="slot-card" data-time="1:15 PM - 1:30 PM">
+          <h3 class="slot-time">1:15 PM - 1:30 PM</h3>
+          <div class="slot-meta">
+            <span>Queue 6</span>
+            <span class="status-pill status-low"><span class="dot" style="background: var(--ok);"></span>Low</span>
+          </div>
+        </article>
+      </section>
+
+      <p class="confirm-note" id="confirmNote">Selected: 12:30 PM - 12:45 PM</p>
+      <div class="sticky-footer">
+        <button class="cta-btn" id="confirmSlotBtn" type="button">Confirm Slot</button>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Bottom Navigation">
+      <a class="nav-link" href="home.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
+        </svg>
+        Home
+      </a>
+      <a class="nav-link" href="menu.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 18h16"></path>
+        </svg>
+        Menu
+      </a>
+      <a class="nav-link active" href="timeslot.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 7v5l3 2"></path>
+        </svg>
+        Slot
+      </a>
+      <a class="nav-link" href="payment.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
+          <path d="M16 12h5"></path>
+          <path d="M3 10h18"></path>
+        </svg>
+        Wallet
+      </a>
+      <a class="nav-link" href="tracking.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3h12l-1 7H7L6 3z"></path>
+          <circle cx="9" cy="20" r="1.5"></circle>
+          <circle cx="15" cy="20" r="1.5"></circle>
+        </svg>
+        Orders
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const slotCards = document.querySelectorAll(".slot-card");
+    const confirmNote = document.getElementById("confirmNote");
+    const confirmSlotBtn = document.getElementById("confirmSlotBtn");
+
+    slotCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        slotCards.forEach((item) => item.classList.remove("selected"));
+        card.classList.add("selected");
+        confirmNote.textContent = `Selected: ${card.dataset.time}`;
+      });
+    });
+
+    confirmSlotBtn.addEventListener("click", () => {
+      window.location.href = "payment.html";
+    });
+  </script>
+</body>
+</html>

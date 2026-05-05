@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Policy Control | Smart Canteen Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="admin-app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8h18"></path>
+            <path d="M7 8v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8"></path>
+            <path d="M10 4v4"></path>
+            <path d="M14 4v4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Policy Management</h1>
+          <p>Configure system rules and limits</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Admin Pages">
+        <a href="admin-panel.html">Dashboard</a>
+        <a href="admin-crowd-analytics.html">Crowd Analytics</a>
+        <a href="admin-vendor-monitoring.html">Vendor Monitoring</a>
+        <a class="active" href="admin-policy-control.html">Policy Control</a>
+        <a href="admin-complaints.html">Complaints</a>
+      </nav>
+    </header>
+
+    <section class="section">
+      <h2>Policy Settings</h2>
+      <article class="card chart-card">
+        <form class="form-grid" id="policyForm">
+          <div class="field">
+            <label for="bookingLimit">Booking Limit Per Slot</label>
+            <div class="range-row">
+              <input id="bookingLimit" type="range" min="20" max="300" step="5" value="120">
+              <output id="bookingLimitOutput">120</output>
+            </div>
+            <p class="hint">Maximum number of confirmed orders in a single slot.</p>
+          </div>
+
+          <div class="field">
+            <label for="noShowPenalty">No-show Penalty (BDT)</label>
+            <input id="noShowPenalty" type="number" min="0" value="50">
+            <p class="hint">Applied when a student books but does not collect on time.</p>
+          </div>
+
+          <div class="field">
+            <label for="seatingLimit">Seating Time Limit (minutes)</label>
+            <input id="seatingLimit" type="number" min="5" max="120" value="20">
+            <p class="hint">Auto-expire table access after this duration.</p>
+          </div>
+
+          <div class="field">
+            <label for="gracePeriod">Grace Period Before Penalty (minutes)</label>
+            <input id="gracePeriod" type="number" min="0" max="30" value="5">
+          </div>
+
+          <button class="btn primary" type="submit" style="width: fit-content;">Save / Update Policy</button>
+          <p class="notice" id="policyNotice">Policy updated successfully.</p>
+        </form>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    const policyForm = document.getElementById("policyForm");
+    const bookingLimit = document.getElementById("bookingLimit");
+    const bookingLimitOutput = document.getElementById("bookingLimitOutput");
+    const policyNotice = document.getElementById("policyNotice");
+
+    bookingLimit.addEventListener("input", () => {
+      bookingLimitOutput.textContent = bookingLimit.value;
+    });
+
+    policyForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      policyNotice.classList.add("show");
+      setTimeout(() => {
+        policyNotice.classList.remove("show");
+      }, 1800);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Canteen | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <main class="content">
+      <header class="header-card">
+        <div class="brand-row">
+          <div class="brand">
+            <div class="logo-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 8h18"></path>
+                <path d="M7 8v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8"></path>
+                <path d="M10 4v4"></path>
+                <path d="M14 4v4"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="title">Smart Canteen</p>
+              <p class="hint">Fast. Cashless. No Queue.</p>
+            </div>
+          </div>
+          <button class="notify" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 0 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5"></path>
+              <path d="M10 17a2 2 0 0 0 4 0"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="greeting-wallet">
+          <div class="greeting">
+            <h1>Hello, Student 👋</h1>
+            <p>Your lunch slot is open. Pre-order now to skip the line.</p>
+          </div>
+
+          <div class="wallet" aria-label="Wallet Balance">
+            <div class="wallet-top">
+              <span>Wallet</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
+                <path d="M16 12h5"></path>
+                <path d="M3 10h18"></path>
+              </svg>
+            </div>
+            <p class="wallet-amount">৳500</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="search-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input type="search" placeholder="Search food..." aria-label="Search food">
+        </div>
+      </section>
+
+      <div class="dashboard-grid">
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title title-with-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 7h16"></path>
+                <path d="M7 7v10a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V7"></path>
+                <path d="M9 11h6"></path>
+              </svg>
+              Popular Food
+            </h2>
+            <button class="mini-link" type="button">See all</button>
+          </div>
+          <div class="food-track" aria-label="Popular Food List">
+            <article class="food-card">
+              <img class="food-image" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Chicken rice bowl">
+              <div class="food-body">
+                <p class="food-name">Chicken Rice Bowl</p>
+                <div class="food-row">
+                  <p class="price">৳180</p>
+                  <button class="add-btn" type="button">Add</button>
+                </div>
+              </div>
+            </article>
+            <article class="food-card">
+              <img class="food-image" src="https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=600&q=80" alt="Veggie noodles">
+              <div class="food-body">
+                <p class="food-name">Veggie Noodles</p>
+                <div class="food-row">
+                  <p class="price">৳140</p>
+                  <button class="add-btn" type="button">Add</button>
+                </div>
+              </div>
+            </article>
+            <article class="food-card">
+              <img class="food-image" src="https://images.unsplash.com/photo-1562967916-eb82221dfb92?auto=format&fit=crop&w=600&q=80" alt="Beef burger">
+              <div class="food-body">
+                <p class="food-name">Beef Burger</p>
+                <div class="food-row">
+                  <p class="price">৳220</p>
+                  <button class="add-btn" type="button">Add</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title">Recommended Combo</h2>
+          </div>
+          <article class="combo-card">
+            <span class="tag">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6L9 17l-5-5"></path>
+              </svg>
+              Best Value
+            </span>
+            <h3 class="combo-title">AI Lunch Combo</h3>
+            <p class="combo-desc">Suggested from your recent orders and today's canteen rush.</p>
+            <div class="combo-list">
+              <span class="combo-item">Chicken Wrap</span>
+              <span class="combo-item">French Fries</span>
+              <span class="combo-item">Iced Tea</span>
+            </div>
+            <div class="combo-row">
+              <p class="combo-price">৳299 <small>৳360</small></p>
+              <button type="button" class="combo-btn">Add Combo</button>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title title-with-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 18v-4"></path>
+              <path d="M10 18V8"></path>
+              <path d="M16 18v-7"></path>
+              <path d="M22 18v-2"></path>
+            </svg>
+            Current Crowd Status
+          </h2>
+        </div>
+        <article class="crowd-card">
+          <div class="crowd-top">
+            <span class="status">
+              <span class="status-dot"></span>
+              Low Crowd
+            </span>
+            <p class="legend"><span style="background: var(--low);"></span>Low <span style="background: var(--medium);"></span>Medium <span style="background: var(--high);"></span>High</p>
+          </div>
+          <div class="bars" aria-hidden="true">
+            <div class="bar" style="height: 35%;"></div>
+            <div class="bar" style="height: 42%;"></div>
+            <div class="bar med" style="height: 56%;"></div>
+            <div class="bar med" style="height: 64%;"></div>
+            <div class="bar high" style="height: 78%;"></div>
+            <div class="bar" style="height: 40%;"></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Quick Actions</h2>
+        </div>
+        <div class="actions">
+          <button class="action-btn" data-target="menu.html" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18"></path>
+              <path d="M7 6v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V6"></path>
+              <path d="M9 11h6"></path>
+            </svg>
+            Order Now
+          </button>
+          <button class="action-btn" data-target="tracking.html" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+            Track Order
+          </button>
+          <button class="action-btn" data-target="menu.html" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6h16"></path>
+              <path d="M4 12h16"></path>
+              <path d="M4 18h16"></path>
+            </svg>
+            View Menu
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Bottom Navigation">
+      <button class="nav-item active" data-target="home.html" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
+        </svg>
+        Home
+      </button>
+      <button class="nav-item" data-target="menu.html" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 18h16"></path>
+        </svg>
+        Menu
+      </button>
+      <button class="nav-item" data-target="tracking.html" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3h12l-1 7H7L6 3z"></path>
+          <circle cx="9" cy="20" r="1.5"></circle>
+          <circle cx="15" cy="20" r="1.5"></circle>
+        </svg>
+        Orders
+      </button>
+      <button class="nav-item" data-target="payment.html" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
+          <path d="M16 12h5"></path>
+          <path d="M3 10h18"></path>
+        </svg>
+        Wallet
+      </button>
+      <button class="nav-item" data-target="review.html" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 20a8 8 0 0 1 16 0"></path>
+        </svg>
+        Profile
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const addButtons = document.querySelectorAll(".add-btn, .combo-btn");
+    const navItems = document.querySelectorAll(".nav-item");
+    const actionButtons = document.querySelectorAll(".action-btn[data-target]");
+
+    addButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        if (button.classList.contains("combo-btn")) {
+          const original = button.textContent;
+          button.textContent = "Added";
+          setTimeout(() => {
+            button.textContent = original;
+          }, 1200);
+          return;
+        }
+
+        if (!button.classList.contains("added")) {
+          button.classList.add("added");
+          button.textContent = "Added";
+        } else {
+          button.classList.remove("added");
+          button.textContent = "Add";
+        }
+      });
+    });
+
+    navItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        navItems.forEach((nav) => nav.classList.remove("active"));
+        item.classList.add("active");
+        const target = item.dataset.target;
+        if (target) {
+          window.location.href = target;
+        }
+      });
+    });
+
+    actionButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const target = button.dataset.target;
+        if (target) {
+          window.location.href = target;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

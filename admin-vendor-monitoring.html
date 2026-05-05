@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendor Monitoring | Smart Canteen Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="admin-app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8h18"></path>
+            <path d="M7 8v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8"></path>
+            <path d="M10 4v4"></path>
+            <path d="M14 4v4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Vendor Monitoring</h1>
+          <p>Performance, complaints, and sales visibility</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Admin Pages">
+        <a href="admin-panel.html">Dashboard</a>
+        <a href="admin-crowd-analytics.html">Crowd Analytics</a>
+        <a class="active" href="admin-vendor-monitoring.html">Vendor Monitoring</a>
+        <a href="admin-policy-control.html">Policy Control</a>
+        <a href="admin-complaints.html">Complaints</a>
+      </nav>
+    </header>
+
+    <section class="section">
+      <h2>Vendor Ranking</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Vendor</th>
+              <th>Sales (Today)</th>
+              <th>Orders</th>
+              <th>Complaint Count</th>
+              <th>Avg Prep Time</th>
+              <th>Indicator</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#1</td>
+              <td>North Cafe</td>
+              <td>BDT 18,420</td>
+              <td>286</td>
+              <td>2</td>
+              <td>8.2 min</td>
+              <td><span class="badge top">Top Performer</span></td>
+            </tr>
+            <tr>
+              <td>#2</td>
+              <td>Campus Bites</td>
+              <td>BDT 16,780</td>
+              <td>248</td>
+              <td>4</td>
+              <td>9.1 min</td>
+              <td><span class="badge mid">Stable</span></td>
+            </tr>
+            <tr>
+              <td>#3</td>
+              <td>Green Bowl</td>
+              <td>BDT 14,360</td>
+              <td>219</td>
+              <td>6</td>
+              <td>10.4 min</td>
+              <td><span class="badge mid">Watch</span></td>
+            </tr>
+            <tr>
+              <td>#4</td>
+              <td>Snack Hub</td>
+              <td>BDT 10,240</td>
+              <td>165</td>
+              <td>12</td>
+              <td>13.2 min</td>
+              <td><span class="badge low">Low Performer</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Sales Performance Overview</h2>
+      <div class="chart-grid">
+        <article class="card chart-card">
+          <h3 class="chart-title">Sales by Vendor</h3>
+          <div class="bar-chart">
+            <div class="bar" style="height: 82%;"><span>North</span></div>
+            <div class="bar" style="height: 75%;"><span>Campus</span></div>
+            <div class="bar" style="height: 67%;"><span>Green</span></div>
+            <div class="bar" style="height: 49%;"><span>Snack</span></div>
+            <div class="bar" style="height: 58%;"><span>Wraps</span></div>
+            <div class="bar" style="height: 45%;"><span>Fresh</span></div>
+          </div>
+          <p class="legend">Relative sales distribution for active vendors</p>
+        </article>
+
+        <article class="card chart-card">
+          <h3 class="chart-title">Complaint Risk Snapshot</h3>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <p>Vendors with 0-3 complaints</p>
+              <h3>7</h3>
+              <span class="pill ok">Healthy</span>
+            </div>
+            <div class="stat-box">
+              <p>Vendors with 4-8 complaints</p>
+              <h3>4</h3>
+              <span class="pill warn">Monitor</span>
+            </div>
+            <div class="stat-box">
+              <p>Vendors with 9+ complaints</p>
+              <h3>3</h3>
+              <span class="pill danger">Intervention</span>
+            </div>
+            <div class="stat-box">
+              <p>Resolved complaint ratio</p>
+              <h3>78%</h3>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

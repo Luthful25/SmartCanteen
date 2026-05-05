@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Canteen | Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="screens.css">
+  <style>
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.72rem;
+      margin-top: 0.75rem;
+    }
+
+    .food-card {
+      overflow: hidden;
+      transition: 0.25s ease;
+      transform-origin: top center;
+    }
+
+    .food-card.is-hidden {
+      display: none;
+    }
+
+    .food-image {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .food-body {
+      padding: 0.66rem;
+    }
+
+    .food-name {
+      font-size: 0.89rem;
+      font-weight: 700;
+      margin-bottom: 0.32rem;
+    }
+
+    .food-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .price {
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #1e6e9a;
+    }
+
+    .add-btn {
+      border: 0;
+      border-radius: 10px;
+      background: #ebf6ff;
+      color: #2c7fc8;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.34rem 0.56rem;
+      cursor: pointer;
+    }
+
+    .add-btn.added {
+      background: #e8f8f0;
+      color: #179363;
+    }
+
+    .cart-link {
+      text-decoration: none;
+      color: #2f8fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid #cfe3f2;
+      border-radius: 999px;
+      background: #fff;
+      padding: 0.28rem 0.56rem;
+    }
+
+    @media (min-width: 700px) {
+      .menu-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="topbar">
+      <div class="left-inline">
+        <div class="icon-pill" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16"></path>
+            <path d="M4 12h16"></path>
+            <path d="M4 18h16"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Menu</h1>
+          <p class="subhead">Pick your meal and add to cart</p>
+        </div>
+      </div>
+      <a class="cart-link" href="cart.html">Cart 3</a>
+    </header>
+
+    <main class="page-content">
+      <h2 class="section-title">Categories</h2>
+      <div class="chip-row" id="categoryRow">
+        <button class="chip active" data-category="all" type="button">All</button>
+        <button class="chip" data-category="burger" type="button">Burger</button>
+        <button class="chip" data-category="rice" type="button">Rice</button>
+        <button class="chip" data-category="drinks" type="button">Drinks</button>
+        <button class="chip" data-category="snacks" type="button">Snacks</button>
+      </div>
+
+      <section class="menu-grid" id="menuGrid">
+        <article class="card food-card fade-in" data-category="burger">
+          <img class="food-image" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Classic burger">
+          <div class="food-body">
+            <h3 class="food-name">Classic Burger</h3>
+            <div class="food-row">
+              <p class="price">BDT 220</p>
+              <button class="add-btn" type="button">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card food-card fade-in" data-category="rice">
+          <img class="food-image" src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80" alt="Chicken rice">
+          <div class="food-body">
+            <h3 class="food-name">Chicken Rice</h3>
+            <div class="food-row">
+              <p class="price">BDT 180</p>
+              <button class="add-btn" type="button">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card food-card fade-in" data-category="drinks">
+          <img class="food-image" src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80" alt="Lemon iced tea">
+          <div class="food-body">
+            <h3 class="food-name">Lemon Iced Tea</h3>
+            <div class="food-row">
+              <p class="price">BDT 60</p>
+              <button class="add-btn" type="button">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card food-card fade-in" data-category="snacks">
+          <img class="food-image" src="https://images.unsplash.com/photo-1625944525533-473f1b53d54c?auto=format&fit=crop&w=700&q=80" alt="French fries">
+          <div class="food-body">
+            <h3 class="food-name">French Fries</h3>
+            <div class="food-row">
+              <p class="price">BDT 90</p>
+              <button class="add-btn" type="button">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card food-card fade-in" data-category="burger">
+          <img class="food-image" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80" alt="Double beef burger">
+          <div class="food-body">
+            <h3 class="food-name">Double Beef Burger</h3>
+            <div class="food-row">
+              <p class="price">BDT 280</p>
+              <button class="add-btn" type="button">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card food-card fade-in" data-category="rice">
+          <img class="food-image" src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=700&q=80" alt="Veg fried rice">
+          <div class="food-body">
+            <h3 class="food-name">Veg Fried Rice</h3>
+            <div class="food-row">
+              <p class="price">BDT 150</p>
+              <button class="add-btn" type="button">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Bottom Navigation">
+      <a class="nav-link" href="home.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
+        </svg>
+        Home
+      </a>
+      <a class="nav-link active" href="menu.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 18h16"></path>
+        </svg>
+        Menu
+      </a>
+      <a class="nav-link" href="tracking.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3h12l-1 7H7L6 3z"></path>
+          <circle cx="9" cy="20" r="1.5"></circle>
+          <circle cx="15" cy="20" r="1.5"></circle>
+        </svg>
+        Orders
+      </a>
+      <a class="nav-link" href="payment.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
+          <path d="M16 12h5"></path>
+          <path d="M3 10h18"></path>
+        </svg>
+        Wallet
+      </a>
+      <a class="nav-link" href="review.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 20a8 8 0 0 1 16 0"></path>
+        </svg>
+        Profile
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const chips = document.querySelectorAll(".chip");
+    const cards = document.querySelectorAll(".food-card");
+    const addButtons = document.querySelectorAll(".add-btn");
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((item) => item.classList.remove("active"));
+        chip.classList.add("active");
+
+        const selected = chip.dataset.category;
+        cards.forEach((card) => {
+          const match = selected === "all" || card.dataset.category === selected;
+          card.classList.toggle("is-hidden", !match);
+          if (match) {
+            card.classList.remove("fade-in");
+            void card.offsetWidth;
+            card.classList.add("fade-in");
+          }
+        });
+      });
+    });
+
+    addButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        button.classList.toggle("added");
+        button.textContent = button.classList.contains("added") ? "Added" : "Add to Cart";
+      });
+    });
+  </script>
+</body>
+</html>

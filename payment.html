@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Canteen | Payment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="screens.css">
+  <style>
+    .wallet-card {
+      background: linear-gradient(135deg, #0ea290, #2f8fff);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 14px 24px rgba(35, 120, 168, 0.35);
+      padding: 0.86rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .wallet-card p {
+      font-size: 0.8rem;
+      opacity: 0.92;
+      margin-bottom: 0.18rem;
+    }
+
+    .wallet-amount {
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .payment-options {
+      display: grid;
+      gap: 0.64rem;
+    }
+
+    .option {
+      border: 1px solid #d6e7ee;
+      border-radius: var(--radius-md);
+      background: #fff;
+      box-shadow: var(--shadow-card);
+      padding: 0.72rem;
+      display: grid;
+      gap: 0.42rem;
+    }
+
+    .option-head {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .option input[type="radio"] {
+      accent-color: #1e9a8a;
+    }
+
+    .option-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .option-note {
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding-left: 1.52rem;
+    }
+
+    .recharge-box {
+      margin-left: 1.52rem;
+      display: none;
+      gap: 0.42rem;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+
+    .recharge-box.active {
+      display: grid;
+    }
+
+    .recharge-input {
+      width: 100%;
+      border: 1px solid #d1e2ea;
+      border-radius: 12px;
+      padding: 0.62rem 0.68rem;
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .recharge-input:focus {
+      border-color: #51a9ec;
+      box-shadow: 0 0 0 4px rgba(81, 169, 236, 0.16);
+    }
+
+    .order-summary {
+      margin-top: 0.95rem;
+      border: 1px solid #d7e7ef;
+      border-radius: var(--radius-md);
+      background: #f8fcff;
+      padding: 0.76rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      color: #4b6a7f;
+    }
+
+    .order-total {
+      color: #17374b;
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .success {
+      margin-top: 0.88rem;
+      border: 1px solid #bfe7d5;
+      background: #ebf9f1;
+      border-radius: var(--radius-md);
+      color: #147447;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.7rem;
+      display: none;
+    }
+
+    .success.show {
+      display: block;
+      animation: fadeUp 0.24s ease both;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="topbar">
+      <div class="left-inline">
+        <div class="icon-pill" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
+            <path d="M16 12h5"></path>
+            <path d="M3 10h18"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Payment</h1>
+          <p class="subhead">Secure and fast checkout</p>
+        </div>
+      </div>
+      <a class="chip" href="timeslot.html">Back</a>
+    </header>
+
+    <main class="page-content">
+      <section class="wallet-card">
+        <p>Wallet Balance</p>
+        <h2 class="wallet-amount">BDT 500</h2>
+      </section>
+
+      <h2 class="section-title">Payment Method</h2>
+      <section class="payment-options">
+        <label class="option">
+          <span class="option-head">
+            <input type="radio" name="paymentMethod" value="wallet" checked>
+            <span class="option-name">Pay with Wallet (Default)</span>
+          </span>
+          <span class="option-note">Your order amount will be deducted instantly.</span>
+        </label>
+
+        <label class="option">
+          <span class="option-head">
+            <input type="radio" name="paymentMethod" value="recharge">
+            <span class="option-name">Online Recharge + Pay</span>
+          </span>
+          <span class="option-note">Recharge your wallet, then confirm payment.</span>
+          <span class="recharge-box" id="rechargeBox">
+            <input class="recharge-input" id="rechargeInput" type="number" min="50" step="10" placeholder="Enter recharge amount">
+            <button class="mini-btn" id="rechargeBtn" type="button">Recharge</button>
+          </span>
+        </label>
+      </section>
+
+      <section class="order-summary">
+        <span>Total to Pay</span>
+        <span class="order-total">BDT 470</span>
+      </section>
+
+      <div class="sticky-footer">
+        <button class="cta-btn" id="payBtn" type="button">Confirm Payment</button>
+        <p class="success" id="successMessage">Payment successful. Your order is confirmed.</p>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Bottom Navigation">
+      <a class="nav-link" href="home.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
+        </svg>
+        Home
+      </a>
+      <a class="nav-link" href="menu.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 18h16"></path>
+        </svg>
+        Menu
+      </a>
+      <a class="nav-link" href="tracking.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3h12l-1 7H7L6 3z"></path>
+          <circle cx="9" cy="20" r="1.5"></circle>
+          <circle cx="15" cy="20" r="1.5"></circle>
+        </svg>
+        Orders
+      </a>
+      <a class="nav-link active" href="payment.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
+          <path d="M16 12h5"></path>
+          <path d="M3 10h18"></path>
+        </svg>
+        Wallet
+      </a>
+      <a class="nav-link" href="review.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 20a8 8 0 0 1 16 0"></path>
+        </svg>
+        Profile
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const methodRadios = document.querySelectorAll('input[name="paymentMethod"]');
+    const rechargeBox = document.getElementById("rechargeBox");
+    const rechargeInput = document.getElementById("rechargeInput");
+    const rechargeBtn = document.getElementById("rechargeBtn");
+    const payBtn = document.getElementById("payBtn");
+    const successMessage = document.getElementById("successMessage");
+
+    function syncMethodUI() {
+      const selected = document.querySelector('input[name="paymentMethod"]:checked').value;
+      rechargeBox.classList.toggle("active", selected === "recharge");
+    }
+
+    methodRadios.forEach((radio) => radio.addEventListener("change", syncMethodUI));
+
+    rechargeBtn.addEventListener("click", () => {
+      const amount = Number(rechargeInput.value || 0);
+      if (amount < 50) {
+        rechargeInput.focus();
+        return;
+      }
+      rechargeBtn.textContent = "Recharged";
+    });
+
+    payBtn.addEventListener("click", () => {
+      successMessage.classList.add("show");
+      payBtn.textContent = "Paid";
+      payBtn.disabled = true;
+      setTimeout(() => {
+        window.location.href = "tracking.html";
+      }, 1400);
+    });
+
+    syncMethodUI();
+  </script>
+</body>
+</html>

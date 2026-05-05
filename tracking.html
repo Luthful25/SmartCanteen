@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Canteen | Order Tracking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="screens.css">
+  <style>
+    .status-card {
+      padding: 0.84rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .status-card h2 {
+      font-size: 0.95rem;
+      margin-bottom: 0.24rem;
+      font-weight: 800;
+    }
+
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .step {
+      text-align: center;
+      position: relative;
+    }
+
+    .step::after {
+      content: "";
+      position: absolute;
+      top: 15px;
+      right: -34%;
+      width: 70%;
+      height: 2px;
+      background: #d5e5ed;
+      z-index: 0;
+    }
+
+    .step:last-child::after {
+      display: none;
+    }
+
+    .step-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 2px solid #cbdfe8;
+      background: #fff;
+      margin: 0 auto 0.36rem;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #7290a2;
+      position: relative;
+      z-index: 1;
+      transition: 0.2s ease;
+    }
+
+    .step-name {
+      font-size: 0.72rem;
+      color: #6e899a;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .step.done .step-dot {
+      border-color: #9bdbcc;
+      background: #e7f9f3;
+      color: #198d68;
+    }
+
+    .step.active .step-dot {
+      border-color: #8dd7ce;
+      background: #0ea390;
+      color: #fff;
+      box-shadow: 0 0 0 6px rgba(16, 162, 145, 0.15);
+    }
+
+    .step.done::after,
+    .step.active::after {
+      background: #9fd8ce;
+    }
+
+    .step.active .step-name {
+      color: #136e63;
+    }
+
+    .meta-grid {
+      display: grid;
+      gap: 0.62rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .meta-card {
+      border: 1px solid #d8e8ef;
+      border-radius: var(--radius-md);
+      padding: 0.66rem;
+      background: #fff;
+      box-shadow: var(--shadow-card);
+    }
+
+    .meta-label {
+      font-size: 0.74rem;
+      color: #678394;
+      margin-bottom: 0.2rem;
+    }
+
+    .meta-value {
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #17364a;
+    }
+
+    .live-banner {
+      margin-top: 0.85rem;
+      border: 1px solid #c8e2ef;
+      border-radius: var(--radius-md);
+      background: #f3faff;
+      padding: 0.64rem;
+      color: #2d739f;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #26a7f0;
+      box-shadow: 0 0 0 5px rgba(38, 167, 240, 0.18);
+      animation: pulse 1.3s ease infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.25); opacity: 0.45; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="topbar">
+      <div class="left-inline">
+        <div class="icon-pill" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3h12l-1 7H7L6 3z"></path>
+            <circle cx="9" cy="20" r="1.5"></circle>
+            <circle cx="15" cy="20" r="1.5"></circle>
+          </svg>
+        </div>
+        <div>
+          <h1>Order Tracking</h1>
+          <p class="subhead">Live progress of your meal order</p>
+        </div>
+      </div>
+      <a class="chip" href="payment.html">Back</a>
+    </header>
+
+    <main class="page-content">
+      <section class="card status-card">
+        <h2 id="statusTitle">Preparing</h2>
+        <p class="status-note" id="statusNote">Kitchen started preparing your order.</p>
+      </section>
+
+      <section class="steps" id="steps">
+        <article class="step done">
+          <div class="step-dot">1</div>
+          <p class="step-name">Confirmed</p>
+        </article>
+        <article class="step active">
+          <div class="step-dot">2</div>
+          <p class="step-name">Preparing</p>
+        </article>
+        <article class="step">
+          <div class="step-dot">3</div>
+          <p class="step-name">Ready</p>
+        </article>
+        <article class="step">
+          <div class="step-dot">4</div>
+          <p class="step-name">Collected</p>
+        </article>
+      </section>
+
+      <section class="meta-grid">
+        <article class="meta-card">
+          <p class="meta-label">Queue Position</p>
+          <h3 class="meta-value" id="queueValue">#5</h3>
+        </article>
+        <article class="meta-card">
+          <p class="meta-label">ETA</p>
+          <h3 class="meta-value" id="etaValue">12 min</h3>
+        </article>
+      </section>
+
+      <p class="live-banner"><span class="live-dot"></span>Live updates enabled</p>
+
+      <div class="sticky-footer">
+        <button class="cta-btn" id="updateBtn" type="button">Refresh Status</button>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Bottom Navigation">
+      <a class="nav-link" href="home.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
+        </svg>
+        Home
+      </a>
+      <a class="nav-link" href="menu.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 18h16"></path>
+        </svg>
+        Menu
+      </a>
+      <a class="nav-link active" href="tracking.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3h12l-1 7H7L6 3z"></path>
+          <circle cx="9" cy="20" r="1.5"></circle>
+          <circle cx="15" cy="20" r="1.5"></circle>
+        </svg>
+        Orders
+      </a>
+      <a class="nav-link" href="payment.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
+          <path d="M16 12h5"></path>
+          <path d="M3 10h18"></path>
+        </svg>
+        Wallet
+      </a>
+      <a class="nav-link" href="review.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 20a8 8 0 0 1 16 0"></path>
+        </svg>
+        Profile
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const steps = Array.from(document.querySelectorAll(".step"));
+    const statusTitle = document.getElementById("statusTitle");
+    const statusNote = document.getElementById("statusNote");
+    const queueValue = document.getElementById("queueValue");
+    const etaValue = document.getElementById("etaValue");
+    const updateBtn = document.getElementById("updateBtn");
+
+    const statuses = [
+      { title: "Confirmed", note: "Your order is confirmed and queued.", queue: "#7", eta: "16 min" },
+      { title: "Preparing", note: "Kitchen started preparing your order.", queue: "#5", eta: "12 min" },
+      { title: "Ready", note: "Your food is ready for pickup.", queue: "#1", eta: "2 min" },
+      { title: "Collected", note: "Order collected. Enjoy your meal.", queue: "-", eta: "Completed" }
+    ];
+
+    let currentStep = 1;
+
+    function render() {
+      steps.forEach((step, idx) => {
+        step.classList.toggle("done", idx < currentStep);
+        step.classList.toggle("active", idx === currentStep);
+      });
+
+      const state = statuses[currentStep];
+      statusTitle.textContent = state.title;
+      statusNote.textContent = state.note;
+      queueValue.textContent = state.queue;
+      etaValue.textContent = state.eta;
+
+      if (currentStep >= statuses.length - 1) {
+        updateBtn.disabled = true;
+        updateBtn.textContent = "Order Completed";
+      }
+    }
+
+    updateBtn.addEventListener("click", () => {
+      if (currentStep < statuses.length - 1) {
+        currentStep += 1;
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

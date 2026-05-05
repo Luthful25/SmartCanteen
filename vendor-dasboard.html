@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendor Dashboard | Smart Canteen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor.css">
+</head>
+<body>
+  <div class="vendor-app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8h18"></path>
+            <path d="M7 8v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8"></path>
+            <path d="M10 4v4"></path>
+            <path d="M14 4v4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Smart Canteen Vendor Panel</h1>
+          <p>Fast controls for daily operations</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Vendor Pages">
+        <a class="active" href="vendor-dasboard.html">Dashboard</a>
+        <a href="vendor-live-orders.html">Live Orders</a>
+        <a href="vendor-food-management.html">Food</a>
+        <a href="vendor-inventory.html">Inventory</a>
+        <a href="vendor-sales-analytics.html">Analytics</a>
+      </nav>
+    </header>
+
+    <section class="section">
+      <h2>Today Overview</h2>
+      <div class="grid-4">
+        <article class="card summary-card">
+          <div class="summary-top">
+            <span>Today's Orders</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3h12l-1 7H7L6 3z"></path>
+              <circle cx="9" cy="20" r="1.5"></circle>
+              <circle cx="15" cy="20" r="1.5"></circle>
+            </svg>
+          </div>
+          <p class="summary-value">248</p>
+          <p class="summary-foot">+14% vs yesterday</p>
+        </article>
+
+        <article class="card summary-card">
+          <div class="summary-top">
+            <span>Pending Orders</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+          </div>
+          <p class="summary-value">37</p>
+          <p class="summary-foot">Needs quick processing</p>
+        </article>
+
+        <article class="card summary-card">
+          <div class="summary-top">
+            <span>Total Revenue</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
+              <path d="M16 12h5"></path>
+              <path d="M3 10h18"></path>
+            </svg>
+          </div>
+          <p class="summary-value">BDT 54,860</p>
+          <p class="summary-foot">Average ticket: BDT 221</p>
+        </article>
+
+        <article class="card summary-card">
+          <div class="summary-top">
+            <span>Avg Prep Time</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 18v-4"></path>
+              <path d="M10 18V8"></path>
+              <path d="M16 18v-7"></path>
+              <path d="M22 18v-2"></path>
+            </svg>
+          </div>
+          <p class="summary-value">9.8 min</p>
+          <p class="summary-foot">Kitchen SLA target: 10 min</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Top-selling Items</h2>
+      <article class="card list-card">
+        <div class="top-item-row">
+          <div>
+            <p class="item-name">Chicken Rice Bowl</p>
+            <p class="item-meta">Hot seller during lunch break</p>
+          </div>
+          <span class="pill ok">132 sales</span>
+        </div>
+        <div class="top-item-row">
+          <div>
+            <p class="item-name">Classic Burger</p>
+            <p class="item-meta">Strong demand from first shift</p>
+          </div>
+          <span class="pill ok">118 sales</span>
+        </div>
+        <div class="top-item-row">
+          <div>
+            <p class="item-name">Veg Noodles</p>
+            <p class="item-meta">Top vegetarian option</p>
+          </div>
+          <span class="pill warn">94 sales</span>
+        </div>
+        <div class="top-item-row">
+          <div>
+            <p class="item-name">Lemon Iced Tea</p>
+            <p class="item-meta">High add-on with combo meals</p>
+          </div>
+          <span class="pill warn">89 sales</span>
+        </div>
+        <div class="top-item-row">
+          <div>
+            <p class="item-name">French Fries</p>
+            <p class="item-meta">Frequent side dish</p>
+          </div>
+          <span class="pill warn">75 sales</span>
+        </div>
+      </article>
+    </section>
+  </div>
+</body>
+</html>

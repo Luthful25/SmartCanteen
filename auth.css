@@ -1,0 +1,301 @@
+:root {
+  --bg-top: #eefbf7;
+  --bg-bottom: #e8f0ff;
+  --card: #ffffff;
+  --line: #d7e5ec;
+  --text: #16344a;
+  --muted: #617d8f;
+  --primary: #109f8f;
+  --primary-deep: #0b7c71;
+  --accent: #2f8fff;
+  --chip: #f1f7fb;
+  --shadow-soft: 0 16px 32px rgba(16, 62, 92, 0.14);
+  --shadow-btn: 0 10px 18px rgba(22, 123, 176, 0.28);
+  --radius-xl: 24px;
+  --radius-lg: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: "Sora", "Segoe UI", sans-serif;
+  background: linear-gradient(155deg, var(--bg-top), var(--bg-bottom));
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  z-index: 0;
+}
+
+body::before {
+  width: 260px;
+  height: 260px;
+  top: -80px;
+  right: -60px;
+  background: radial-gradient(circle at 30% 30%, #a7ecdf, #72cec9 62%, transparent 66%);
+  opacity: 0.9;
+}
+
+body::after {
+  width: 210px;
+  height: 210px;
+  bottom: -70px;
+  left: -70px;
+  background: radial-gradient(circle at 70% 70%, #b8d8ff, #8abcf6 68%, transparent 71%);
+  opacity: 0.9;
+}
+
+.auth-shell {
+  width: min(100%, 430px);
+  position: relative;
+  z-index: 1;
+  animation: riseIn 0.55s ease both;
+}
+
+.auth-card {
+  background: var(--card);
+  border: 1px solid rgba(18, 84, 120, 0.12);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+  padding: 1.3rem;
+}
+
+.brand {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.logo-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: linear-gradient(140deg, #2bb7a6, #2f8fff);
+  box-shadow: 0 10px 22px rgba(41, 124, 181, 0.32);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.logo-badge svg {
+  width: 30px;
+  height: 30px;
+}
+
+.brand h1 {
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-size: 1.46rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--chip);
+  border-radius: 14px;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 0.9rem;
+}
+
+.switch-btn {
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-size: 0.93rem;
+  font-weight: 700;
+  padding: 0.58rem 0.4rem;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.switch-btn.active {
+  background: #fff;
+  color: #183447;
+  box-shadow: 0 6px 12px rgba(36, 69, 93, 0.14);
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+  animation: fadeIn 0.24s ease;
+}
+
+form {
+  display: grid;
+  gap: 0.76rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.field span:first-child {
+  font-size: 0.84rem;
+  color: #294d64;
+  font-weight: 600;
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap svg {
+  width: 18px;
+  height: 18px;
+  position: absolute;
+  top: 50%;
+  left: 0.78rem;
+  transform: translateY(-50%);
+  color: #6f93aa;
+  pointer-events: none;
+}
+
+input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #fbfdff;
+  color: var(--text);
+  font-family: "Sora", "Segoe UI", sans-serif;
+  font-size: 0.94rem;
+  padding: 0.78rem 0.8rem 0.78rem 2.34rem;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+input::placeholder {
+  color: #96adbc;
+}
+
+input:focus {
+  border-color: #4ea8f0;
+  box-shadow: 0 0 0 4px rgba(77, 167, 239, 0.16);
+  background: #fff;
+}
+
+.link-row {
+  text-align: right;
+  margin-top: 0.1rem;
+}
+
+.link-row a {
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.link-row a:hover {
+  text-decoration: underline;
+}
+
+.submit-btn {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-size: 0.97rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  padding: 0.83rem 1rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition: 0.2s ease;
+}
+
+.submit-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+.alt-action {
+  margin-top: 0.95rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.alt-action button {
+  border: 0;
+  background: transparent;
+  color: var(--primary-deep);
+  font-family: "Sora", "Segoe UI", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-left: 0.2rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 700px) {
+  .auth-card {
+    padding: 1.5rem;
+  }
+
+  .brand h1 {
+    font-size: 1.62rem;
+  }
+}

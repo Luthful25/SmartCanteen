@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Orders | Smart Canteen Vendor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor.css">
+</head>
+<body>
+  <div class="vendor-app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8h18"></path>
+            <path d="M7 8v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8"></path>
+            <path d="M10 4v4"></path>
+            <path d="M14 4v4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Live Order Management</h1>
+          <p>Track and update order status instantly</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Vendor Pages">
+        <a href="vendor-dasboard.html">Dashboard</a>
+        <a class="active" href="vendor-live-orders.html">Live Orders</a>
+        <a href="vendor-food-management.html">Food</a>
+        <a href="vendor-inventory.html">Inventory</a>
+        <a href="vendor-sales-analytics.html">Analytics</a>
+      </nav>
+    </header>
+
+    <section class="section">
+      <h2>Order Board</h2>
+      <div class="kanban" id="kanbanBoard">
+        <article class="kanban-col status-new" data-status="new">
+          <header class="kanban-head">
+            <h3>New Orders</h3>
+            <span class="kanban-count" data-count>0</span>
+          </header>
+          <div class="kanban-body">
+            <div class="order-card">
+              <p class="order-id">Order ID: #ORD-1098</p>
+              <p class="order-items">2x Chicken Rice, 1x Iced Tea</p>
+              <p class="order-meta">Placed: 12:04 PM | ETA: 14 min</p>
+              <div class="order-actions">
+                <button class="btn primary" data-action="next" type="button">Start Preparing</button>
+              </div>
+            </div>
+            <div class="order-card">
+              <p class="order-id">Order ID: #ORD-1099</p>
+              <p class="order-items">1x Veg Noodles, 1x Fries</p>
+              <p class="order-meta">Placed: 12:06 PM | ETA: 12 min</p>
+              <div class="order-actions">
+                <button class="btn primary" data-action="next" type="button">Start Preparing</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="kanban-col status-preparing" data-status="preparing">
+          <header class="kanban-head">
+            <h3>Preparing Orders</h3>
+            <span class="kanban-count" data-count>0</span>
+          </header>
+          <div class="kanban-body">
+            <div class="order-card">
+              <p class="order-id">Order ID: #ORD-1094</p>
+              <p class="order-items">1x Classic Burger, 1x Cola</p>
+              <p class="order-meta">Started: 11:58 AM | ETA: 8 min</p>
+              <div class="order-actions">
+                <button class="btn" data-action="prev" type="button">Back</button>
+                <button class="btn success" data-action="next" type="button">Mark Ready</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="kanban-col status-ready" data-status="ready">
+          <header class="kanban-head">
+            <h3>Ready Orders</h3>
+            <span class="kanban-count" data-count>0</span>
+          </header>
+          <div class="kanban-body">
+            <div class="order-card">
+              <p class="order-id">Order ID: #ORD-1091</p>
+              <p class="order-items">2x Beef Burger</p>
+              <p class="order-meta">Ready since: 11:50 AM</p>
+              <div class="order-actions">
+                <button class="btn" data-action="prev" type="button">Back</button>
+                <button class="btn success" data-action="next" type="button">Complete</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="kanban-col status-completed" data-status="completed">
+          <header class="kanban-head">
+            <h3>Completed Orders</h3>
+            <span class="kanban-count" data-count>0</span>
+          </header>
+          <div class="kanban-body">
+            <div class="order-card">
+              <p class="order-id">Order ID: #ORD-1087</p>
+              <p class="order-items">1x Combo Meal</p>
+              <p class="order-meta">Collected: 11:42 AM</p>
+              <div class="order-actions">
+                <button class="btn" data-action="prev" type="button">Reopen</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const flow = ["new", "preparing", "ready", "completed"];
+    const columns = Array.from(document.querySelectorAll(".kanban-col"));
+
+    function getColumnByStatus(status) {
+      return columns.find((col) => col.dataset.status === status);
+    }
+
+    function updateCounts() {
+      columns.forEach((col) => {
+        const count = col.querySelectorAll(".order-card").length;
+        col.querySelector("[data-count]").textContent = `${count} orders`;
+      });
+    }
+
+    function moveCard(card, direction) {
+      const currentColumn = card.closest(".kanban-col");
+      const currentStatus = currentColumn.dataset.status;
+      const currentIndex = flow.indexOf(currentStatus);
+      const nextIndex = direction === "next" ? currentIndex + 1 : currentIndex - 1;
+      if (nextIndex < 0 || nextIndex >= flow.length) return;
+
+      const targetStatus = flow[nextIndex];
+      const targetBody = getColumnByStatus(targetStatus).querySelector(".kanban-body");
+      targetBody.prepend(card);
+      updateCounts();
+    }
+
+    document.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+      const card = button.closest(".order-card");
+      if (!card) return;
+      moveCard(card, button.dataset.action);
+    });
+
+    updateCounts();
+  </script>
+</body>
+</html>

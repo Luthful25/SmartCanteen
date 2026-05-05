@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crowd Analytics | Smart Canteen Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="admin-app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8h18"></path>
+            <path d="M7 8v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8"></path>
+            <path d="M10 4v4"></path>
+            <path d="M14 4v4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Crowd Analytics</h1>
+          <p>Peak hour and queue behavior tracking</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Admin Pages">
+        <a href="admin-panel.html">Dashboard</a>
+        <a class="active" href="admin-crowd-analytics.html">Crowd Analytics</a>
+        <a href="admin-vendor-monitoring.html">Vendor Monitoring</a>
+        <a href="admin-policy-control.html">Policy Control</a>
+        <a href="admin-complaints.html">Complaints</a>
+      </nav>
+    </header>
+
+    <section class="section">
+      <h2>Peak Hour Heatmap</h2>
+      <article class="card chart-card">
+        <h3 class="chart-title">Time vs Crowd Density</h3>
+        <div class="heatmap" aria-label="Crowd Heatmap">
+          <div class="heat-cell i1"></div><div class="heat-cell i2"></div><div class="heat-cell i3"></div><div class="heat-cell i4"></div><div class="heat-cell i5"></div><div class="heat-cell i4"></div><div class="heat-cell i3"></div><div class="heat-cell i2"></div>
+          <div class="heat-cell i1"></div><div class="heat-cell i2"></div><div class="heat-cell i4"></div><div class="heat-cell i5"></div><div class="heat-cell i5"></div><div class="heat-cell i4"></div><div class="heat-cell i3"></div><div class="heat-cell i2"></div>
+          <div class="heat-cell i2"></div><div class="heat-cell i3"></div><div class="heat-cell i4"></div><div class="heat-cell i5"></div><div class="heat-cell i4"></div><div class="heat-cell i3"></div><div class="heat-cell i2"></div><div class="heat-cell i1"></div>
+        </div>
+        <div class="label-row">
+          <span>10:00</span><span>10:30</span><span>11:00</span><span>11:30</span><span>12:00</span><span>12:30</span><span>1:00</span><span>1:30</span>
+        </div>
+        <p class="legend">Legend: light = low density, dark = high density</p>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2>Table Usage & Queue Overview</h2>
+      <div class="split-2">
+        <article class="card chart-card">
+          <h3 class="chart-title">Table Usage Statistics</h3>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <p>Total Tables</p>
+              <h3>120</h3>
+            </div>
+            <div class="stat-box">
+              <p>Occupied</p>
+              <h3>78</h3>
+              <span class="pill warn">65%</span>
+            </div>
+            <div class="stat-box">
+              <p>Free</p>
+              <h3>42</h3>
+              <span class="pill ok">35%</span>
+            </div>
+            <div class="stat-box">
+              <p>Turnover Rate</p>
+              <h3>22 min</h3>
+            </div>
+          </div>
+        </article>
+
+        <article class="card chart-card">
+          <h3 class="chart-title">Queue Status</h3>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <p>Active Orders</p>
+              <h3>214</h3>
+            </div>
+            <div class="stat-box">
+              <p>Waiting Users</p>
+              <h3>63</h3>
+            </div>
+            <div class="stat-box">
+              <p>Avg Wait Time</p>
+              <h3>11 min</h3>
+            </div>
+            <div class="stat-box">
+              <p>Critical Queue Zones</p>
+              <h3>2</h3>
+              <span class="pill danger">Need action</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

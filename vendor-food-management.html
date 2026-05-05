@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Management | Smart Canteen Vendor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor.css">
+  <style>
+    .add-form {
+      display: none;
+      margin-bottom: 0.75rem;
+      padding: 0.72rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow);
+      gap: 0.55rem;
+      grid-template-columns: 1fr 110px auto;
+    }
+
+    .add-form.active {
+      display: grid;
+    }
+
+    .input {
+      border: 1px solid #cddde8;
+      border-radius: 8px;
+      padding: 0.48rem 0.56rem;
+      font-size: 0.82rem;
+    }
+
+    .input:focus {
+      outline: 2px solid #d8ecfb;
+      border-color: #8cc2e5;
+    }
+  </style>
+</head>
+<body>
+  <div class="vendor-app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8h18"></path>
+            <path d="M7 8v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8"></path>
+            <path d="M10 4v4"></path>
+            <path d="M14 4v4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Food Management</h1>
+          <p>Update menu quickly for daily operations</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Vendor Pages">
+        <a href="vendor-dasboard.html">Dashboard</a>
+        <a href="vendor-live-orders.html">Live Orders</a>
+        <a class="active" href="vendor-food-management.html">Food</a>
+        <a href="vendor-inventory.html">Inventory</a>
+        <a href="vendor-sales-analytics.html">Analytics</a>
+      </nav>
+    </header>
+
+    <section class="section">
+      <div class="toolbar">
+        <h2>Food Items</h2>
+        <button class="btn primary" id="addFoodBtn" type="button">Add New Food Item</button>
+      </div>
+
+      <form class="add-form" id="addFoodForm">
+        <input class="input" id="newFoodName" type="text" placeholder="Food name" required>
+        <input class="input" id="newFoodPrice" type="number" min="1" placeholder="Price" required>
+        <button class="btn success" type="submit">Add</button>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Price (BDT)</th>
+              <th>Status</th>
+              <th>Edit Price</th>
+              <th>Availability</th>
+            </tr>
+          </thead>
+          <tbody id="foodTableBody">
+            <tr>
+              <td>Chicken Rice Bowl</td>
+              <td><span class="current-price">180</span></td>
+              <td><span class="status-label available">Available</span></td>
+              <td>
+                <input class="price-input" type="number" min="1" value="180">
+                <button class="btn" data-action="update-price" type="button">Update</button>
+              </td>
+              <td>
+                <label class="switch">
+                  <input type="checkbox" checked>
+                  <span class="slider"></span>
+                </label>
+              </td>
+            </tr>
+            <tr>
+              <td>Classic Burger</td>
+              <td><span class="current-price">220</span></td>
+              <td><span class="status-label available">Available</span></td>
+              <td>
+                <input class="price-input" type="number" min="1" value="220">
+                <button class="btn" data-action="update-price" type="button">Update</button>
+              </td>
+              <td>
+                <label class="switch">
+                  <input type="checkbox" checked>
+                  <span class="slider"></span>
+                </label>
+              </td>
+            </tr>
+            <tr>
+              <td>Lemon Iced Tea</td>
+              <td><span class="current-price">60</span></td>
+              <td><span class="status-label unavailable">Unavailable</span></td>
+              <td>
+                <input class="price-input" type="number" min="1" value="60">
+                <button class="btn" data-action="update-price" type="button">Update</button>
+              </td>
+              <td>
+                <label class="switch">
+                  <input type="checkbox">
+                  <span class="slider"></span>
+                </label>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const addFoodBtn = document.getElementById("addFoodBtn");
+    const addFoodForm = document.getElementById("addFoodForm");
+    const foodTableBody = document.getElementById("foodTableBody");
+    const newFoodName = document.getElementById("newFoodName");
+    const newFoodPrice = document.getElementById("newFoodPrice");
+
+    function bindRowEvents(row) {
+      const toggle = row.querySelector('input[type="checkbox"]');
+      const statusLabel = row.querySelector(".status-label");
+      const updateBtn = row.querySelector('button[data-action="update-price"]');
+      const priceInput = row.querySelector(".price-input");
+      const currentPrice = row.querySelector(".current-price");
+
+      toggle.addEventListener("change", () => {
+        const available = toggle.checked;
+        statusLabel.textContent = available ? "Available" : "Unavailable";
+        statusLabel.className = `status-label ${available ? "available" : "unavailable"}`;
+      });
+
+      updateBtn.addEventListener("click", () => {
+        const value = Number(priceInput.value || 0);
+        if (value <= 0) return;
+        currentPrice.textContent = String(value);
+      });
+    }
+
+    addFoodBtn.addEventListener("click", () => {
+      addFoodForm.classList.toggle("active");
+    });
+
+    addFoodForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = newFoodName.value.trim();
+      const price = Number(newFoodPrice.value || 0);
+      if (!name || price <= 0) return;
+
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${name}</td>
+        <td><span class="current-price">${price}</span></td>
+        <td><span class="status-label available">Available</span></td>
+        <td>
+          <input class="price-input" type="number" min="1" value="${price}">
+          <button class="btn" data-action="update-price" type="button">Update</button>
+        </td>
+        <td>
+          <label class="switch">
+            <input type="checkbox" checked>
+            <span class="slider"></span>
+          </label>
+        </td>
+      `;
+      foodTableBody.prepend(row);
+      bindRowEvents(row);
+      addFoodForm.reset();
+      addFoodForm.classList.remove("active");
+    });
+
+    foodTableBody.querySelectorAll("tr").forEach(bindRowEvents);
+  </script>
+</body>
+</html>
