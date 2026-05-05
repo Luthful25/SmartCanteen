@@ -43,6 +43,13 @@
       margin-bottom: 0.32rem;
     }
 
+    .food-vendor {
+      color: #69889b;
+      font-size: 0.73rem;
+      font-weight: 600;
+      margin-bottom: 0.32rem;
+    }
+
     .food-row {
       display: flex;
       justify-content: space-between;
@@ -125,6 +132,7 @@
           <img class="food-image" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Classic burger">
           <div class="food-body">
             <h3 class="food-name">Classic Burger</h3>
+            <p class="food-vendor">Vendor: Grill Factory</p>
             <div class="food-row">
               <p class="price">BDT 220</p>
               <button class="add-btn" type="button">Add to Cart</button>
@@ -136,6 +144,7 @@
           <img class="food-image" src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80" alt="Chicken rice">
           <div class="food-body">
             <h3 class="food-name">Chicken Rice</h3>
+            <p class="food-vendor">Vendor: Byte Bistro</p>
             <div class="food-row">
               <p class="price">BDT 180</p>
               <button class="add-btn" type="button">Add to Cart</button>
@@ -147,6 +156,7 @@
           <img class="food-image" src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80" alt="Lemon iced tea">
           <div class="food-body">
             <h3 class="food-name">Lemon Iced Tea</h3>
+            <p class="food-vendor">Vendor: Sip Station</p>
             <div class="food-row">
               <p class="price">BDT 60</p>
               <button class="add-btn" type="button">Add to Cart</button>
@@ -158,6 +168,7 @@
           <img class="food-image" src="https://images.unsplash.com/photo-1625944525533-473f1b53d54c?auto=format&fit=crop&w=700&q=80" alt="French fries">
           <div class="food-body">
             <h3 class="food-name">French Fries</h3>
+            <p class="food-vendor">Vendor: Snack Hub</p>
             <div class="food-row">
               <p class="price">BDT 90</p>
               <button class="add-btn" type="button">Add to Cart</button>
@@ -169,6 +180,7 @@
           <img class="food-image" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80" alt="Double beef burger">
           <div class="food-body">
             <h3 class="food-name">Double Beef Burger</h3>
+            <p class="food-vendor">Vendor: Grill Factory</p>
             <div class="food-row">
               <p class="price">BDT 280</p>
               <button class="add-btn" type="button">Add to Cart</button>
@@ -180,6 +192,7 @@
           <img class="food-image" src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=700&q=80" alt="Veg fried rice">
           <div class="food-body">
             <h3 class="food-name">Veg Fried Rice</h3>
+            <p class="food-vendor">Vendor: Green Corner</p>
             <div class="food-row">
               <p class="price">BDT 150</p>
               <button class="add-btn" type="button">Add to Cart</button>
@@ -230,35 +243,8 @@
     </nav>
   </div>
 
-  <script>
-    const chips = document.querySelectorAll(".chip");
-    const cards = document.querySelectorAll(".food-card");
-    const addButtons = document.querySelectorAll(".add-btn");
-
-    chips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        chips.forEach((item) => item.classList.remove("active"));
-        chip.classList.add("active");
-
-        const selected = chip.dataset.category;
-        cards.forEach((card) => {
-          const match = selected === "all" || card.dataset.category === selected;
-          card.classList.toggle("is-hidden", !match);
-          if (match) {
-            card.classList.remove("fade-in");
-            void card.offsetWidth;
-            card.classList.add("fade-in");
-          }
-        });
-      });
-    });
-
-    addButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        button.classList.toggle("added");
-        button.textContent = button.classList.contains("added") ? "Added" : "Add to Cart";
-      });
-    });
-  </script>
+    <script src="js/api-client.js"></script>
+  <script src="js/menu-page.js"></script>
 </body>
 </html>
+

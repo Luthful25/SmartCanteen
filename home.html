@@ -28,7 +28,7 @@
               <p class="hint">Fast. Cashless. No Queue.</p>
             </div>
           </div>
-          <button class="notify" aria-label="Notifications">
+          <button class="notify" id="notifyBtn" aria-label="Notifications">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 0 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5"></path>
               <path d="M10 17a2 2 0 0 0 4 0"></path>
@@ -38,8 +38,8 @@
 
         <div class="greeting-wallet">
           <div class="greeting">
-            <h1>Hello, Student 👋</h1>
-            <p>Your lunch slot is open. Pre-order now to skip the line.</p>
+            <h1 id="userGreeting">Hello, Student</h1>
+            <p id="greetingHint">Your lunch slot is open. Pre-order now to skip the line.</p>
           </div>
 
           <div class="wallet" aria-label="Wallet Balance">
@@ -51,7 +51,7 @@
                 <path d="M3 10h18"></path>
               </svg>
             </div>
-            <p class="wallet-amount">৳500</p>
+            <p class="wallet-amount" id="walletAmount">BDT 500</p>
           </div>
         </div>
       </header>
@@ -62,8 +62,9 @@
             <circle cx="11" cy="11" r="7"></circle>
             <path d="M20 20l-3.5-3.5"></path>
           </svg>
-          <input type="search" placeholder="Search food..." aria-label="Search food">
+          <input id="searchInput" type="search" placeholder="Search food..." aria-label="Search food">
         </div>
+        <p class="search-hint" id="searchHint">Showing popular items</p>
       </section>
 
       <div class="dashboard-grid">
@@ -77,63 +78,32 @@
               </svg>
               Popular Food
             </h2>
-            <button class="mini-link" type="button">See all</button>
+            <button class="mini-link" id="seeAllBtn" type="button">See all</button>
           </div>
-          <div class="food-track" aria-label="Popular Food List">
-            <article class="food-card">
-              <img class="food-image" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Chicken rice bowl">
-              <div class="food-body">
-                <p class="food-name">Chicken Rice Bowl</p>
-                <div class="food-row">
-                  <p class="price">৳180</p>
-                  <button class="add-btn" type="button">Add</button>
-                </div>
-              </div>
-            </article>
-            <article class="food-card">
-              <img class="food-image" src="https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=600&q=80" alt="Veggie noodles">
-              <div class="food-body">
-                <p class="food-name">Veggie Noodles</p>
-                <div class="food-row">
-                  <p class="price">৳140</p>
-                  <button class="add-btn" type="button">Add</button>
-                </div>
-              </div>
-            </article>
-            <article class="food-card">
-              <img class="food-image" src="https://images.unsplash.com/photo-1562967916-eb82221dfb92?auto=format&fit=crop&w=600&q=80" alt="Beef burger">
-              <div class="food-body">
-                <p class="food-name">Beef Burger</p>
-                <div class="food-row">
-                  <p class="price">৳220</p>
-                  <button class="add-btn" type="button">Add</button>
-                </div>
-              </div>
-            </article>
-          </div>
+          <div class="food-track" id="foodTrack" aria-label="Popular Food List"></div>
         </section>
 
         <section class="section">
           <div class="section-head">
             <h2 class="section-title">Recommended Combo</h2>
           </div>
-          <article class="combo-card">
+          <article class="combo-card" id="comboCard">
             <span class="tag">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M20 6L9 17l-5-5"></path>
               </svg>
               Best Value
             </span>
-            <h3 class="combo-title">AI Lunch Combo</h3>
-            <p class="combo-desc">Suggested from your recent orders and today's canteen rush.</p>
-            <div class="combo-list">
+            <h3 class="combo-title" id="comboTitle">AI Lunch Combo</h3>
+            <p class="combo-desc" id="comboDesc">Suggested from your recent orders and today's canteen rush.</p>
+            <div class="combo-list" id="comboList">
               <span class="combo-item">Chicken Wrap</span>
               <span class="combo-item">French Fries</span>
               <span class="combo-item">Iced Tea</span>
             </div>
             <div class="combo-row">
-              <p class="combo-price">৳299 <small>৳360</small></p>
-              <button type="button" class="combo-btn">Add Combo</button>
+              <p class="combo-price" id="comboPrice">BDT 299 <small>BDT 360</small></p>
+              <button type="button" class="combo-btn" id="comboAddBtn">Add Combo</button>
             </div>
           </article>
         </section>
@@ -153,20 +123,13 @@
         </div>
         <article class="crowd-card">
           <div class="crowd-top">
-            <span class="status">
+            <span class="status" id="crowdStatus">
               <span class="status-dot"></span>
               Low Crowd
             </span>
             <p class="legend"><span style="background: var(--low);"></span>Low <span style="background: var(--medium);"></span>Medium <span style="background: var(--high);"></span>High</p>
           </div>
-          <div class="bars" aria-hidden="true">
-            <div class="bar" style="height: 35%;"></div>
-            <div class="bar" style="height: 42%;"></div>
-            <div class="bar med" style="height: 56%;"></div>
-            <div class="bar med" style="height: 64%;"></div>
-            <div class="bar high" style="height: 78%;"></div>
-            <div class="bar" style="height: 40%;"></div>
-          </div>
+          <div class="bars" id="crowdBars" aria-hidden="true"></div>
         </article>
       </section>
 
@@ -190,15 +153,53 @@
             </svg>
             Track Order
           </button>
-          <button class="action-btn" data-target="menu.html" type="button">
+          <button class="action-btn" data-target="cart.html" type="button" id="cartActionBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 6h16"></path>
-              <path d="M4 12h16"></path>
-              <path d="M4 18h16"></path>
+              <path d="M6 3h12l-1 7H7L6 3z"></path>
+              <circle cx="9" cy="20" r="1.5"></circle>
+              <circle cx="15" cy="20" r="1.5"></circle>
             </svg>
-            View Menu
+            Cart
+            <span class="cart-count" id="cartCount">0</span>
           </button>
         </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Next Day Voting Zone</h2>
+          <p class="mini-link vote-deadline" id="voteDeadline">Tomorrow</p>
+        </div>
+        <article class="vote-card">
+          <p class="vote-intro">Vote for the food you want in tomorrow's special menu.</p>
+          <div class="vote-options" id="voteOptions"></div>
+          <div class="vote-stats">
+            <p class="vote-total" id="voteTotal">0 total votes</p>
+            <p class="vote-feedback" id="voteFeedback" aria-live="polite"></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Quick Review</h2>
+          <a class="mini-link" href="review.html">Go to profile</a>
+        </div>
+        <article class="quick-review-card">
+          <p class="quick-review-text">Meal or service kemon laglo? Choto feedback dilei enough.</p>
+          <div class="quick-stars" id="quickStars" aria-label="Quick rating">
+            <button class="star-pill" type="button" data-rating="1" aria-label="1 star">★</button>
+            <button class="star-pill" type="button" data-rating="2" aria-label="2 stars">★</button>
+            <button class="star-pill" type="button" data-rating="3" aria-label="3 stars">★</button>
+            <button class="star-pill" type="button" data-rating="4" aria-label="4 stars">★</button>
+            <button class="star-pill" type="button" data-rating="5" aria-label="5 stars">★</button>
+          </div>
+          <textarea class="quick-review-input" id="quickReviewInput" placeholder="Write a short review..."></textarea>
+          <div class="quick-review-row">
+            <button class="combo-btn" id="quickReviewSubmit" type="button">Submit Review</button>
+            <p class="quick-review-feedback" id="quickReviewFeedback" aria-live="polite"></p>
+          </div>
+        </article>
       </section>
     </main>
 
@@ -243,51 +244,8 @@
     </nav>
   </div>
 
-  <script>
-    const addButtons = document.querySelectorAll(".add-btn, .combo-btn");
-    const navItems = document.querySelectorAll(".nav-item");
-    const actionButtons = document.querySelectorAll(".action-btn[data-target]");
-
-    addButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        if (button.classList.contains("combo-btn")) {
-          const original = button.textContent;
-          button.textContent = "Added";
-          setTimeout(() => {
-            button.textContent = original;
-          }, 1200);
-          return;
-        }
-
-        if (!button.classList.contains("added")) {
-          button.classList.add("added");
-          button.textContent = "Added";
-        } else {
-          button.classList.remove("added");
-          button.textContent = "Add";
-        }
-      });
-    });
-
-    navItems.forEach((item) => {
-      item.addEventListener("click", () => {
-        navItems.forEach((nav) => nav.classList.remove("active"));
-        item.classList.add("active");
-        const target = item.dataset.target;
-        if (target) {
-          window.location.href = target;
-        }
-      });
-    });
-
-    actionButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const target = button.dataset.target;
-        if (target) {
-          window.location.href = target;
-        }
-      });
-    });
-  </script>
+    <script src="js/api-client.js"></script>
+  <script src="js/home-page.js"></script>
 </body>
 </html>
+

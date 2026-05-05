@@ -24,11 +24,115 @@
       margin-bottom: 0.18rem;
     }
 
+    .wallet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin-bottom: 0.62rem;
+    }
+
     .wallet-amount {
       font-family: "Manrope", "Segoe UI", sans-serif;
       font-size: 1.28rem;
       font-weight: 800;
       letter-spacing: 0.01em;
+    }
+
+    .wallet-tools {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .quick-add-row {
+      display: flex;
+      gap: 0.42rem;
+      flex-wrap: wrap;
+    }
+
+    .quick-add-btn {
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.24rem 0.62rem;
+      cursor: pointer;
+    }
+
+    .gateway-row {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .gateway-btn {
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.25rem 0.62rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .gateway-btn.active {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+    }
+
+    .gateway-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #effbff;
+      margin-bottom: 0.22rem;
+    }
+
+    .add-money-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .add-money-input {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      border-radius: 12px;
+      padding: 0.56rem 0.66rem;
+      font-size: 0.82rem;
+      outline: none;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .add-money-input::placeholder {
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .add-money-btn {
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0.54rem 0.72rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .wallet-msg {
+      min-height: 0.9rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #eaf9f5;
     }
 
     .payment-options {
@@ -129,6 +233,24 @@
       display: block;
       animation: fadeUp 0.24s ease both;
     }
+
+    .success.error {
+      border-color: #f0c7c7;
+      background: #fff1f1;
+      color: #9e3737;
+    }
+
+    /* Payment page fix: avoid sticky CTA overlapping the order summary block */
+    .sticky-footer {
+      position: static;
+      margin-top: 0.95rem;
+    }
+
+    /* Scroll fix: make content area match shell minus topbar/nav heights */
+    .page-content {
+      height: auto;
+      min-height: 0;
+    }
   </style>
 </head>
 <body>
@@ -152,8 +274,31 @@
 
     <main class="page-content">
       <section class="wallet-card">
-        <p>Wallet Balance</p>
-        <h2 class="wallet-amount">BDT 500</h2>
+        <div class="wallet-top">
+          <p>Wallet Balance</p>
+          <h2 class="wallet-amount" id="walletAmount">BDT 500</h2>
+        </div>
+        <div class="wallet-tools">
+          <div class="gateway-row" role="tablist" aria-label="Add money source">
+            <button class="gateway-btn active" type="button" data-gateway="bkash">bKash</button>
+            <button class="gateway-btn" type="button" data-gateway="nagad">Nagad</button>
+            <button class="gateway-btn" type="button" data-gateway="card">Card</button>
+          </div>
+          <div>
+            <label class="gateway-label" id="gatewayLabel" for="gatewayInput">bKash Number</label>
+            <input class="add-money-input" id="gatewayInput" type="text" inputmode="numeric" placeholder="01XXXXXXXXX">
+          </div>
+          <div class="quick-add-row">
+            <button class="quick-add-btn" data-amount="100" type="button">+ BDT 100</button>
+            <button class="quick-add-btn" data-amount="200" type="button">+ BDT 200</button>
+            <button class="quick-add-btn" data-amount="500" type="button">+ BDT 500</button>
+          </div>
+          <div class="add-money-row">
+            <input class="add-money-input" id="addMoneyInput" type="number" min="50" step="10" placeholder="Enter amount (min 50)">
+            <button class="add-money-btn" id="addMoneyBtn" type="button">Add Money</button>
+          </div>
+          <p class="wallet-msg" id="walletMsg"></p>
+        </div>
       </section>
 
       <h2 class="section-title">Payment Method</h2>
@@ -231,40 +376,8 @@
     </nav>
   </div>
 
-  <script>
-    const methodRadios = document.querySelectorAll('input[name="paymentMethod"]');
-    const rechargeBox = document.getElementById("rechargeBox");
-    const rechargeInput = document.getElementById("rechargeInput");
-    const rechargeBtn = document.getElementById("rechargeBtn");
-    const payBtn = document.getElementById("payBtn");
-    const successMessage = document.getElementById("successMessage");
-
-    function syncMethodUI() {
-      const selected = document.querySelector('input[name="paymentMethod"]:checked').value;
-      rechargeBox.classList.toggle("active", selected === "recharge");
-    }
-
-    methodRadios.forEach((radio) => radio.addEventListener("change", syncMethodUI));
-
-    rechargeBtn.addEventListener("click", () => {
-      const amount = Number(rechargeInput.value || 0);
-      if (amount < 50) {
-        rechargeInput.focus();
-        return;
-      }
-      rechargeBtn.textContent = "Recharged";
-    });
-
-    payBtn.addEventListener("click", () => {
-      successMessage.classList.add("show");
-      payBtn.textContent = "Paid";
-      payBtn.disabled = true;
-      setTimeout(() => {
-        window.location.href = "tracking.html";
-      }, 1400);
-    });
-
-    syncMethodUI();
-  </script>
+    <script src="js/api-client.js"></script>
+  <script src="js/payment-page.js"></script>
 </body>
 </html>
+

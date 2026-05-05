@@ -36,6 +36,20 @@
       outline: 2px solid #d8ecfb;
       border-color: #8cc2e5;
     }
+
+    .food-name-cell {
+      display: block;
+      font-weight: 600;
+      color: #1d3445;
+    }
+
+    .vendor-note {
+      display: block;
+      margin-top: 0.14rem;
+      font-size: 0.73rem;
+      color: #5f7d91;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
@@ -90,7 +104,10 @@
           </thead>
           <tbody id="foodTableBody">
             <tr>
-              <td>Chicken Rice Bowl</td>
+              <td>
+                <span class="food-name-cell">Chicken Rice Bowl</span>
+                <span class="vendor-note">Vendor: Byte Bistro</span>
+              </td>
               <td><span class="current-price">180</span></td>
               <td><span class="status-label available">Available</span></td>
               <td>
@@ -105,7 +122,10 @@
               </td>
             </tr>
             <tr>
-              <td>Classic Burger</td>
+              <td>
+                <span class="food-name-cell">Classic Burger</span>
+                <span class="vendor-note">Vendor: Grill Factory</span>
+              </td>
               <td><span class="current-price">220</span></td>
               <td><span class="status-label available">Available</span></td>
               <td>
@@ -120,7 +140,10 @@
               </td>
             </tr>
             <tr>
-              <td>Lemon Iced Tea</td>
+              <td>
+                <span class="food-name-cell">Lemon Iced Tea</span>
+                <span class="vendor-note">Vendor: Sip Station</span>
+              </td>
               <td><span class="current-price">60</span></td>
               <td><span class="status-label unavailable">Unavailable</span></td>
               <td>
@@ -140,66 +163,8 @@
     </section>
   </div>
 
-  <script>
-    const addFoodBtn = document.getElementById("addFoodBtn");
-    const addFoodForm = document.getElementById("addFoodForm");
-    const foodTableBody = document.getElementById("foodTableBody");
-    const newFoodName = document.getElementById("newFoodName");
-    const newFoodPrice = document.getElementById("newFoodPrice");
-
-    function bindRowEvents(row) {
-      const toggle = row.querySelector('input[type="checkbox"]');
-      const statusLabel = row.querySelector(".status-label");
-      const updateBtn = row.querySelector('button[data-action="update-price"]');
-      const priceInput = row.querySelector(".price-input");
-      const currentPrice = row.querySelector(".current-price");
-
-      toggle.addEventListener("change", () => {
-        const available = toggle.checked;
-        statusLabel.textContent = available ? "Available" : "Unavailable";
-        statusLabel.className = `status-label ${available ? "available" : "unavailable"}`;
-      });
-
-      updateBtn.addEventListener("click", () => {
-        const value = Number(priceInput.value || 0);
-        if (value <= 0) return;
-        currentPrice.textContent = String(value);
-      });
-    }
-
-    addFoodBtn.addEventListener("click", () => {
-      addFoodForm.classList.toggle("active");
-    });
-
-    addFoodForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const name = newFoodName.value.trim();
-      const price = Number(newFoodPrice.value || 0);
-      if (!name || price <= 0) return;
-
-      const row = document.createElement("tr");
-      row.innerHTML = `
-        <td>${name}</td>
-        <td><span class="current-price">${price}</span></td>
-        <td><span class="status-label available">Available</span></td>
-        <td>
-          <input class="price-input" type="number" min="1" value="${price}">
-          <button class="btn" data-action="update-price" type="button">Update</button>
-        </td>
-        <td>
-          <label class="switch">
-            <input type="checkbox" checked>
-            <span class="slider"></span>
-          </label>
-        </td>
-      `;
-      foodTableBody.prepend(row);
-      bindRowEvents(row);
-      addFoodForm.reset();
-      addFoodForm.classList.remove("active");
-    });
-
-    foodTableBody.querySelectorAll("tr").forEach(bindRowEvents);
-  </script>
+    <script src="js/api-client.js"></script>
+  <script src="js/vendor-food-page.js"></script>
 </body>
 </html>
+

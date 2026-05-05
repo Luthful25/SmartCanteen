@@ -3,107 +3,244 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Canteen | Review</title>
+  <title>Smart Canteen | Profile</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="screens.css">
   <style>
-    .review-card {
+    .profile-stack {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .profile-card {
       padding: 0.9rem;
+      display: grid;
+      gap: 0.75rem;
     }
 
-    .review-card h2 {
-      font-size: 1rem;
-      margin-bottom: 0.24rem;
+    .profile-head {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 0.7rem;
+      align-items: center;
     }
 
-    .review-card p {
-      font-size: 0.81rem;
-      color: var(--muted);
-      margin-bottom: 0.74rem;
-    }
-
-    .stars {
-      display: flex;
-      gap: 0.34rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .star-btn {
-      border: 1px solid #d2e4ec;
-      background: #fff;
-      border-radius: 12px;
-      width: 44px;
-      height: 44px;
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #12a595, #338cf3);
+      color: #fff;
       display: grid;
       place-items: center;
-      cursor: pointer;
-      color: #8aa3b2;
-      transition: 0.2s ease;
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      box-shadow: 0 12px 20px rgba(35, 124, 173, 0.3);
     }
 
-    .star-btn svg {
-      width: 22px;
-      height: 22px;
+    .profile-name {
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      font-size: 1.04rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.15rem;
     }
 
-    .star-btn.active {
-      border-color: #f2dba3;
-      background: #fff6dd;
-      color: #e2aa20;
-      transform: translateY(-1px);
+    .profile-id {
+      color: var(--muted);
+      font-size: 0.77rem;
+      margin-bottom: 0.22rem;
     }
 
-    .rating-text {
-      min-height: 1rem;
-      font-size: 0.79rem;
-      color: #537084;
-      margin-bottom: 0.65rem;
-    }
-
-    .comment-label {
-      font-size: 0.82rem;
+    .role-pill {
+      border: 1px solid #cfe5ef;
+      border-radius: 999px;
+      background: #f7fbff;
+      color: #2e6f93;
+      font-size: 0.72rem;
       font-weight: 700;
-      color: #2e5166;
-      margin-bottom: 0.3rem;
-      display: block;
+      padding: 0.22rem 0.55rem;
+      width: fit-content;
     }
 
-    .comment-box {
-      width: 100%;
-      min-height: 110px;
-      resize: vertical;
-      border: 1px solid #d4e5ed;
-      border-radius: var(--radius-md);
-      padding: 0.68rem;
-      font-family: "Sora", "Segoe UI", sans-serif;
-      font-size: 0.84rem;
-      color: var(--text);
-      outline: none;
-      background: #fbfdff;
-    }
-
-    .comment-box:focus {
-      border-color: #52a9ed;
-      box-shadow: 0 0 0 4px rgba(82, 169, 237, 0.15);
+    .edit-btn {
+      border: 1px solid #d5e5ee;
       background: #fff;
+      border-radius: 11px;
+      color: #366984;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.45rem 0.68rem;
+      cursor: pointer;
     }
 
-    .success-msg {
-      margin-top: 0.75rem;
-      border: 1px solid #c3e8d9;
-      background: #ecfaf2;
-      color: #156f45;
+    .wallet-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .mini-stat {
+      background: linear-gradient(150deg, #f8fcff, #eef7ff);
+      border: 1px solid #d7e7f0;
       border-radius: var(--radius-md);
       padding: 0.62rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-      display: none;
     }
 
-    .success-msg.show {
+    .mini-stat label {
       display: block;
+      color: #5d7a8d;
+      font-size: 0.72rem;
+      margin-bottom: 0.16rem;
+    }
+
+    .mini-stat p {
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #1f607f;
+    }
+
+    .section-card {
+      padding: 0.82rem;
+    }
+
+    .section-card h2 {
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 0.58rem;
+      letter-spacing: -0.01em;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+
+    .stat-box {
+      border: 1px solid #dbe8ef;
+      border-radius: 12px;
+      background: #fff;
+      text-align: center;
+      padding: 0.52rem 0.42rem;
+    }
+
+    .stat-box p {
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #195e7f;
+      margin-bottom: 0.12rem;
+    }
+
+    .stat-box span {
+      color: #6c8899;
+      font-size: 0.71rem;
+      font-weight: 600;
+    }
+
+    .menu-list {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .menu-item {
+      border: 1px solid #dbe8ef;
+      border-radius: 12px;
+      background: #fff;
+      color: #244e65;
+      font-family: "Sora", "Segoe UI", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: left;
+      padding: 0.62rem 0.7rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .menu-item small {
+      color: #6f8a9c;
+      font-size: 0.71rem;
+      font-weight: 600;
+    }
+
+    .reviews-list {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .review-item {
+      border: 1px solid #dbe8ef;
+      border-radius: 12px;
+      background: #f8fcff;
+      padding: 0.58rem 0.65rem;
+    }
+
+    .review-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.22rem;
+      gap: 0.5rem;
+    }
+
+    .review-item-top strong {
+      color: #296481;
+      font-size: 0.77rem;
+      font-weight: 700;
+    }
+
+    .review-item-top span {
+      color: #6f8a9c;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .review-item p {
+      color: #2d556c;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .empty-note {
+      border: 1px dashed #c8dce8;
+      border-radius: 12px;
+      background: #fbfdff;
+      color: #678496;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 0.8rem 0.7rem;
+    }
+
+    .logout-btn {
+      border: 1px solid #f0c9c9;
+      border-radius: var(--radius-md);
+      background: #fff2f2;
+      color: #a43f3f;
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 0.72rem 0.8rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .notice-msg {
+      min-height: 0.95rem;
+      font-size: 0.75rem;
+      color: #537187;
+      font-weight: 600;
+      margin-top: 0.15rem;
     }
   </style>
 </head>
@@ -113,60 +250,92 @@
       <div class="left-inline">
         <div class="icon-pill" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 17.3l-5.2 3 1.4-5.9L3.7 10l6-.5L12 4l2.3 5.5 6 .5-4.5 4.4 1.4 5.9z"></path>
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20a8 8 0 0 1 16 0"></path>
           </svg>
         </div>
         <div>
-          <h1>Review & Feedback</h1>
-          <p class="subhead">Rate your meal and service</p>
+          <h1>My Profile</h1>
+          <p class="subhead">Account, preferences, and activity</p>
         </div>
       </div>
-      <a class="chip" href="tracking.html">Back</a>
+      <a class="chip" href="home.html">Back</a>
     </header>
 
     <main class="page-content">
-      <section class="card review-card">
-        <h2>How was your experience?</h2>
-        <p>Your feedback helps us improve the canteen service.</p>
+      <div class="profile-stack">
+        <section class="card profile-card">
+          <div class="profile-head">
+            <div class="avatar" id="avatarBadge" aria-hidden="true">S</div>
+            <div>
+              <h2 class="profile-name" id="profileName">Student</h2>
+              <p class="profile-id" id="profileUserId">ID: student1</p>
+              <span class="role-pill" id="profileRole">Student</span>
+            </div>
+            <button class="edit-btn" id="editBtn" type="button">Edit</button>
+          </div>
+          <div class="wallet-row">
+            <article class="mini-stat">
+              <label>Wallet Balance</label>
+              <p id="walletValue">BDT 500</p>
+            </article>
+            <article class="mini-stat">
+              <label>Member Since</label>
+              <p id="memberSince">May 2026</p>
+            </article>
+          </div>
+          <p class="notice-msg" id="profileNotice"></p>
+        </section>
 
-        <div class="stars" id="stars">
-          <button class="star-btn" data-value="1" type="button" aria-label="1 star">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 17.3l-5.2 3 1.4-5.9L3.7 10l6-.5L12 4l2.3 5.5 6 .5-4.5 4.4 1.4 5.9z"></path>
-            </svg>
-          </button>
-          <button class="star-btn" data-value="2" type="button" aria-label="2 stars">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 17.3l-5.2 3 1.4-5.9L3.7 10l6-.5L12 4l2.3 5.5 6 .5-4.5 4.4 1.4 5.9z"></path>
-            </svg>
-          </button>
-          <button class="star-btn" data-value="3" type="button" aria-label="3 stars">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 17.3l-5.2 3 1.4-5.9L3.7 10l6-.5L12 4l2.3 5.5 6 .5-4.5 4.4 1.4 5.9z"></path>
-            </svg>
-          </button>
-          <button class="star-btn" data-value="4" type="button" aria-label="4 stars">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 17.3l-5.2 3 1.4-5.9L3.7 10l6-.5L12 4l2.3 5.5 6 .5-4.5 4.4 1.4 5.9z"></path>
-            </svg>
-          </button>
-          <button class="star-btn" data-value="5" type="button" aria-label="5 stars">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 17.3l-5.2 3 1.4-5.9L3.7 10l6-.5L12 4l2.3 5.5 6 .5-4.5 4.4 1.4 5.9z"></path>
-            </svg>
-          </button>
-        </div>
+        <section class="card section-card">
+          <h2>Activity Snapshot</h2>
+          <div class="stat-grid">
+            <article class="stat-box">
+              <p id="ordersCount">0</p>
+              <span>Orders</span>
+            </article>
+            <article class="stat-box">
+              <p id="cartCount">0</p>
+              <span>In Cart</span>
+            </article>
+            <article class="stat-box">
+              <p id="reviewsCount">0</p>
+              <span>Reviews</span>
+            </article>
+          </div>
+        </section>
 
-        <p class="rating-text" id="ratingText">Select a star rating</p>
+        <section class="card section-card">
+          <h2>Account Options</h2>
+          <div class="menu-list">
+            <button class="menu-item" type="button" data-target="tracking.html">
+              <span>Order History</span>
+              <small>View your latest orders</small>
+            </button>
+            <button class="menu-item" type="button" data-target="payment.html">
+              <span>Wallet & Payments</span>
+              <small>Manage balance details</small>
+            </button>
+            <button class="menu-item" type="button" id="notifyToggleBtn">
+              <span>Notifications</span>
+              <small id="notifyState">Enabled</small>
+            </button>
+            <button class="menu-item" type="button" data-target="home.html">
+              <span>Home Dashboard</span>
+              <small>Back to recommendations</small>
+            </button>
+          </div>
+        </section>
 
-        <label class="comment-label" for="comment">Comment</label>
-        <textarea class="comment-box" id="comment" placeholder="Write your feedback..."></textarea>
+        <section class="card section-card">
+          <h2>Recent Reviews</h2>
+          <div class="reviews-list" id="reviewsList"></div>
+        </section>
 
-        <div class="sticky-footer">
-          <button class="cta-btn" id="submitReviewBtn" type="button">Submit Review</button>
-          <p class="success-msg" id="successMsg">Thanks for your feedback.</p>
-        </div>
-      </section>
+        <section class="card section-card">
+          <button class="logout-btn" id="logoutBtn" type="button">Log Out</button>
+        </section>
+      </div>
     </main>
 
     <nav class="bottom-nav" aria-label="Bottom Navigation">
@@ -210,44 +379,8 @@
     </nav>
   </div>
 
-  <script>
-    const stars = document.querySelectorAll(".star-btn");
-    const ratingText = document.getElementById("ratingText");
-    const submitReviewBtn = document.getElementById("submitReviewBtn");
-    const successMsg = document.getElementById("successMsg");
-    let rating = 0;
-
-    function labelForRating(value) {
-      if (value <= 1) return "Needs improvement";
-      if (value === 2) return "Fair";
-      if (value === 3) return "Good";
-      if (value === 4) return "Very good";
-      return "Excellent";
-    }
-
-    function renderStars() {
-      stars.forEach((star) => {
-        star.classList.toggle("active", Number(star.dataset.value) <= rating);
-      });
-      ratingText.textContent = rating ? `Rating: ${rating}/5 - ${labelForRating(rating)}` : "Select a star rating";
-    }
-
-    stars.forEach((star) => {
-      star.addEventListener("click", () => {
-        rating = Number(star.dataset.value);
-        renderStars();
-      });
-    });
-
-    submitReviewBtn.addEventListener("click", () => {
-      if (rating === 0) {
-        ratingText.textContent = "Please select a star rating before submit.";
-        return;
-      }
-      successMsg.classList.add("show");
-      submitReviewBtn.textContent = "Submitted";
-      submitReviewBtn.disabled = true;
-    });
-  </script>
+    <script src="js/api-client.js"></script>
+  <script src="js/review-page.js"></script>
 </body>
 </html>
+

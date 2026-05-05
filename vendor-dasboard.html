@@ -23,7 +23,7 @@
         </div>
         <div>
           <h1>Smart Canteen Vendor Panel</h1>
-          <p>Fast controls for daily operations</p>
+          <p id="vendorContext">Fast controls for daily operations</p>
         </div>
       </div>
 
@@ -48,8 +48,8 @@
               <circle cx="15" cy="20" r="1.5"></circle>
             </svg>
           </div>
-          <p class="summary-value">248</p>
-          <p class="summary-foot">+14% vs yesterday</p>
+          <p class="summary-value" id="ordersValue">0</p>
+          <p class="summary-foot" id="ordersFoot">No activity yet</p>
         </article>
 
         <article class="card summary-card">
@@ -60,8 +60,8 @@
               <path d="M12 7v5l3 2"></path>
             </svg>
           </div>
-          <p class="summary-value">37</p>
-          <p class="summary-foot">Needs quick processing</p>
+          <p class="summary-value" id="pendingValue">0</p>
+          <p class="summary-foot" id="pendingFoot">No pending orders</p>
         </article>
 
         <article class="card summary-card">
@@ -73,8 +73,8 @@
               <path d="M3 10h18"></path>
             </svg>
           </div>
-          <p class="summary-value">BDT 54,860</p>
-          <p class="summary-foot">Average ticket: BDT 221</p>
+          <p class="summary-value" id="revenueValue">BDT 0</p>
+          <p class="summary-foot" id="revenueFoot">Average ticket: BDT 0</p>
         </article>
 
         <article class="card summary-card">
@@ -87,52 +87,20 @@
               <path d="M22 18v-2"></path>
             </svg>
           </div>
-          <p class="summary-value">9.8 min</p>
-          <p class="summary-foot">Kitchen SLA target: 10 min</p>
+          <p class="summary-value" id="prepValue">0 min</p>
+          <p class="summary-foot" id="prepFoot">No prep data yet</p>
         </article>
       </div>
     </section>
 
     <section class="section">
       <h2>Top-selling Items</h2>
-      <article class="card list-card">
-        <div class="top-item-row">
-          <div>
-            <p class="item-name">Chicken Rice Bowl</p>
-            <p class="item-meta">Hot seller during lunch break</p>
-          </div>
-          <span class="pill ok">132 sales</span>
-        </div>
-        <div class="top-item-row">
-          <div>
-            <p class="item-name">Classic Burger</p>
-            <p class="item-meta">Strong demand from first shift</p>
-          </div>
-          <span class="pill ok">118 sales</span>
-        </div>
-        <div class="top-item-row">
-          <div>
-            <p class="item-name">Veg Noodles</p>
-            <p class="item-meta">Top vegetarian option</p>
-          </div>
-          <span class="pill warn">94 sales</span>
-        </div>
-        <div class="top-item-row">
-          <div>
-            <p class="item-name">Lemon Iced Tea</p>
-            <p class="item-meta">High add-on with combo meals</p>
-          </div>
-          <span class="pill warn">89 sales</span>
-        </div>
-        <div class="top-item-row">
-          <div>
-            <p class="item-name">French Fries</p>
-            <p class="item-meta">Frequent side dish</p>
-          </div>
-          <span class="pill warn">75 sales</span>
-        </div>
-      </article>
+      <article class="card list-card" id="topItemsList"></article>
     </section>
   </div>
+
+    <script src="js/api-client.js"></script>
+  <script src="js/vendor-dashboard-page.js"></script>
 </body>
 </html>
+

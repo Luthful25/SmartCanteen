@@ -1,0 +1,30 @@
+{
+  "name": "dbms",
+  "version": "1.0.0",
+  "description": "Smart Canteen web app with Node.js, Express, and MySQL backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "echo \"No tests configured yet\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Luthful25/SmartCanteen.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Luthful25/SmartCanteen/issues"
+  },
+  "homepage": "https://github.com/Luthful25/SmartCanteen#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.22.3"
+  }
+}
